@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build It For Me — Best Website Tool</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Door 2 page — explanation + agreement first, one-line price (record point 39).
+   Same design language as the home and Website pages. */
+:root{
+  --display:'Bricolage Grotesque','Avenir Next','Segoe UI',system-ui,sans-serif;
+  --body:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --paper:#f6f1e6;
+  --ink:#1d1a14;
+  --tape:#f2c230;
+  --card:#fffdf7;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--body);color:var(--ink);background-color:var(--paper);
+  background-image:linear-gradient(rgba(29,26,20,.055) 1px, transparent 1px),linear-gradient(90deg, rgba(29,26,20,.055) 1px, transparent 1px),linear-gradient(rgba(29,26,20,.10) 1px, transparent 1px),linear-gradient(90deg, rgba(29,26,20,.10) 1px, transparent 1px);
+  background-size:24px 24px, 24px 24px, 120px 120px, 120px 120px;background-position:center top}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px 64px}
+header{padding:40px 0 8px}
+.backlink{font-family:var(--mono);font-size:13px;color:var(--ink);text-decoration:none;opacity:.75}
+.kicker{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(100deg,#f6cd45,#f2c230 55%,#eebd27);display:inline-block;padding:4px 10px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.3deg);clip-path:polygon(1% 6%,99% 0%,100% 88%,97% 100%,2% 97%,0% 30%);margin-top:16px}
+h1{font-family:var(--display);font-size:clamp(36px,6.4vw,58px);line-height:.98;margin:18px 0 10px;letter-spacing:-.01em}
+.sub{font-size:clamp(17px,2.4vw,20px);max-width:640px;margin:0;line-height:1.45}
+.price-strip{background:var(--card);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:14px 18px;margin:24px 0 0;max-width:660px}
+.price-line{font-family:var(--mono);font-size:15px;margin:0}
+.price-line strong{background:var(--ink);color:var(--paper);padding:2px 8px}
+.price-line + .price-line{margin-top:8px}
+section.box{margin:38px 0 0;background:var(--card);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:24px}
+section.box h2{font-family:var(--display);font-size:27px;margin:0 0 12px}
+section.box ol,section.box ul{margin:0;padding-left:22px;font-size:16px;line-height:1.65}
+section.box p{font-size:16px;line-height:1.6;margin:0 0 10px}
+.btn{display:inline-block;font-family:var(--display);font-weight:700;font-size:17px;color:var(--ink);background:var(--tape);border:2px solid var(--ink);padding:12px 20px;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.blackbox{margin:38px 0 0;text-align:center;background:var(--ink);color:var(--paper);padding:36px 24px;border:2px solid var(--ink)}
+.blackbox h2{font-family:var(--display);font-size:30px;margin:0 0 8px;color:var(--paper)}
+.blackbox p{margin:0 0 20px;font-size:16px}
+.blackbox .btn{box-shadow:3px 3px 0 rgba(246,241,230,.85)}
+.note{font-size:13px;font-family:var(--mono);margin-top:22px;opacity:.8}
+footer{margin:34px 0 0;font-family:var(--mono);font-size:13px;text-align:center;opacity:.75}
+::selection{background:var(--tape)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="backlink" href="website.html">&larr; Best Website Tool</a><br>
+    <span class="kicker">Door 2 &middot; We build it</span>
+    <h1>We build it for you</h1>
+    <p class="sub">You hand us your information and we build and set up your website for you &mdash; with one of our premium looks, the level above the basic ones. You check it with the preview eye before it opens, and you can edit everything after.</p>
+    <div class="price-strip">
+      <p class="price-line"><strong>Hosting and set up &mdash; $399</strong> &nbsp;with 3 months upfront &nbsp;&middot;&nbsp; $456 on day one</p>
+      <p class="price-line">Then $19/month. Booking included &middot; English &amp; Spanish.</p>
+    </div>
+  </header>
+
+  <section class="box">
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>Subscribe below.</strong> Your website space is created under your account.</li>
+      <li><strong>Tell us the name you want</strong> for your website (for example, smithpainting.com). Write to us from the Contact box &mdash; <strong>we check the name for you</strong> and confirm it is free, or help you pick a close one.</li>
+      <li><strong>Send us your information:</strong> your company name, your phrase, your phone, your photos, your services, about you, your hours. Send what you have &mdash; we will ask for anything missing.</li>
+      <li><strong>We build it and set it up</strong> with a premium look, chosen by us to fit your business.</li>
+      <li><strong>Preview with the eye</strong> &mdash; you see your finished website exactly as your customers will, before it opens. Ask us for changes, or open it as it is.</li>
+      <li><strong>After it opens, it is yours to edit</strong> &mdash; every word and photo, free, anytime, right from your phone.</li>
+    </ol>
+  </section>
+
+  <section class="box">
+    <h2>The agreement, in plain words</h2>
+    <p><strong>Your name is yours.</strong> The website name (the domain) belongs to you, not to us. We protect it: we watch its yearly renewal, we remind you by email 30 days and 7 days before it renews, and the name's yearly cost (about $20) runs on your account, so it is always in your name.</p>
+    <p><strong>The system is ours.</strong> The website runs on our system, and the only advertising on your site is our own small ad bar &mdash; never a competitor's.</p>
+    <p><strong>Every year just rolls.</strong> A yearly renewal fee applies, with notice before it charges. Nothing to redo &mdash; no new sign-up, no refilling. Your site simply continues.</p>
+    <p><strong>Edits:</strong> editing your own words and photos is free, always. Switching to a newer look costs $5. If you ask us to make edits for you, that is $60 minimum, covering up to 4 edits.</p>
+    <p><strong>If you ever leave:</strong> we send you the steps to move your name with you (unlock it and take the transfer code &mdash; about 5&ndash;7 days), and your words and photos are yours to download. The layout itself stays with our system.</p>
+  </section>
+
+  <div class="blackbox">
+    <h2>Start door 2</h2>
+    <p>Hosting and set up &mdash; $399, with 3 months upfront. Then $19/month, cancel anytime.</p>
+    <a class="btn" href="#">Subscribe &mdash; Build it for me</a>
+    <p class="note">Secure checkout by Stripe.</p>
+  </div>
+
+  <footer>Best Website Tool &middot; Part of BestQuoteTool<br><a href="account.html">Account</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a></footer>
+</div>
+</body>
+</html>

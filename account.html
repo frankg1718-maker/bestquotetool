@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Account — BestQuoteTool</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Account page — every user sees what they are subscribed to, in one place
+   (Franklin, Dec 3). Same design language as the home and Website pages. */
+:root{
+  --display:'Bricolage Grotesque','Avenir Next','Segoe UI',system-ui,sans-serif;
+  --body:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --paper:#f6f1e6;
+  --ink:#1d1a14;
+  --tape:#f2c230;
+  --card:#fffdf7;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--body);color:var(--ink);background-color:var(--paper);
+  background-image:linear-gradient(rgba(29,26,20,.055) 1px, transparent 1px),linear-gradient(90deg, rgba(29,26,20,.055) 1px, transparent 1px),linear-gradient(rgba(29,26,20,.10) 1px, transparent 1px),linear-gradient(90deg, rgba(29,26,20,.10) 1px, transparent 1px);
+  background-size:24px 24px, 24px 24px, 120px 120px, 120px 120px;background-position:center top}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px 64px}
+header{padding:40px 0 8px}
+.backlink{font-family:var(--mono);font-size:13px;color:var(--ink);text-decoration:none;opacity:.75}
+.kicker{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(100deg,#f6cd45,#f2c230 55%,#eebd27);display:inline-block;padding:4px 10px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.3deg);clip-path:polygon(1% 6%,99% 0%,100% 88%,97% 100%,2% 97%,0% 30%);margin-top:16px}
+h1{font-family:var(--display);font-size:clamp(36px,6.4vw,58px);line-height:.98;margin:18px 0 10px;letter-spacing:-.01em}
+.sub{font-size:clamp(17px,2.4vw,20px);max-width:640px;margin:0;line-height:1.45}
+.subcard{margin:26px 0 0;background:var(--card);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:20px 24px}
+.subcard h2{font-family:var(--display);font-size:24px;margin:0 0 6px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.subcard p{font-size:16px;line-height:1.55;margin:0}
+.tag{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;padding:3px 9px;border:2px solid var(--ink);background:var(--tape)}
+.tag.off{background:var(--paper);opacity:.65}
+.price{font-family:var(--mono);font-size:15px}
+.note{font-size:13px;font-family:var(--mono);margin-top:26px;opacity:.8;text-align:center}
+footer{margin:34px 0 0;font-family:var(--mono);font-size:13px;text-align:center;opacity:.75}
+::selection{background:var(--tape)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="backlink" href="index.html">&larr; BestQuoteTool home</a><br>
+    <span class="kicker">Your account</span>
+    <h1>What you're subscribed to</h1>
+    <p class="sub">Everything on your account, in one place &mdash; what you have, what it costs, and where it stands.</p>
+  </header>
+
+  <div class="subcard">
+    <h2>BestQuoteTool <span class="tag">Active</span></h2>
+    <p><span class="price">$19/month</span> &middot; Unlimited estimates and documents, downloads included. One subscription covers web, desktop, and the Android app.</p>
+  </div>
+
+  <div class="subcard">
+    <h2>Cloud Saving <span class="tag off">Not added</span></h2>
+    <p><span class="price">+$5/month</span> &middot; Saves your quotes in the cloud, on top of your own device.</p>
+  </div>
+
+  <div class="subcard">
+    <h2>Best Website Tool <span class="tag">Active</span></h2>
+    <p><span class="price">$19/month</span> &middot; Door: <strong>We built it for you</strong> &middot; Hosting and set up: paid &middot; Your website name: <strong>yours</strong>, renewed every year with notice.</p>
+  </div>
+
+  <div class="subcard">
+    <h2>Recommend <span class="tag">2 of 5</span></h2>
+    <p>Your code: <strong>MYCODE-5FREE</strong> &middot; 2 friends have subscribed with your code. At 5, your next month is free.</p>
+  </div>
+
+  <p class="note">Sample view &mdash; your real account shows your own subscriptions.</p>
+
+  <footer>BestQuoteTool &middot; Account<br><a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a></footer>
+</div>
+</body>
+</html>

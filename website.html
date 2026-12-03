@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Best Website Tool — BestQuoteTool</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Best Website Tool page — built to the Website Extra discussion record
+   (points 31-40, Dec 2-3 2026). Same design language as the home page:
+   shop-floor paper, ink, masking-tape yellow. */
+:root{
+  --display:'Bricolage Grotesque','Avenir Next','Segoe UI',system-ui,sans-serif;
+  --body:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --paper:#f6f1e6;
+  --ink:#1d1a14;
+  --tape:#f2c230;
+  --card:#fffdf7;
+  --line:#ddd3bd;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--body);
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(rgba(29,26,20,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29,26,20,.055) 1px, transparent 1px),
+    linear-gradient(rgba(29,26,20,.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29,26,20,.10) 1px, transparent 1px);
+  background-size:24px 24px, 24px 24px, 120px 120px, 120px 120px;
+  background-position:center top;
+}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px 64px}
+header{padding:40px 0 8px;text-align:left}
+.backlink{font-family:var(--mono);font-size:13px;color:var(--ink);text-decoration:none;opacity:.75}
+.kicker{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(100deg,#f6cd45,#f2c230 55%,#eebd27);display:inline-block;padding:4px 10px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.3deg);clip-path:polygon(1% 6%,99% 0%,100% 88%,97% 100%,2% 97%,0% 30%);margin-top:16px}
+h1{font-family:var(--display);font-size:clamp(40px,7vw,68px);line-height:.98;margin:18px 0 10px;letter-spacing:-.01em}
+.sub{font-size:clamp(17px,2.4vw,21px);max-width:640px;margin:0 0 8px;line-height:1.45}
+.price-strip{background:var(--card);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:14px 18px;margin:24px 0 0;max-width:660px}
+.price-line{font-family:var(--mono);font-size:15px;margin:0}
+.price-line strong{background:var(--ink);color:var(--paper);padding:2px 8px}
+.price-line + .price-line{margin-top:8px}
+.btn{display:inline-block;font-family:var(--display);font-weight:700;font-size:17px;color:var(--ink);background:var(--tape);border:2px solid var(--ink);padding:12px 20px;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transition:transform .08s ease,box-shadow .08s ease}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+::selection{background:var(--tape)}
+/* The annotated example, with the Preview eye (record point 36). */
+.example{margin:38px 0 0;background:var(--card);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:18px}
+.example .frame{position:relative}
+.example img{display:block;width:100%;height:auto;border:2px solid var(--ink)}
+.eye{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:15px;color:var(--ink);background:var(--tape);border:2px solid var(--ink);padding:8px 14px;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.eye svg{width:21px;height:21px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.example p{margin:14px 0 0;font-size:16px}
+/* Two black boxes, one per door (record point 37). */
+.blackbox{margin:38px 0 0;text-align:center;background:var(--ink);color:var(--paper);padding:36px 24px;border:2px solid var(--ink)}
+.blackbox h2{font-family:var(--display);font-size:30px;margin:0 0 8px;color:var(--paper)}
+.blackbox p{margin:0 0 20px;font-size:16px;max-width:560px;margin-left:auto;margin-right:auto}
+.blackbox .btn{box-shadow:3px 3px 0 rgba(246,241,230,.85);margin:4px 6px}
+.note{font-size:13px;font-family:var(--mono);margin-top:12px;opacity:.8}
+.checkout-line{text-align:center;font-family:var(--mono);font-size:13px;margin:16px 0 0;opacity:.8}
+/* The 5-friends invitation under the boxes (record point 33). */
+.recommend{margin:38px 0 0;background:var(--card);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:24px;text-align:center}
+.recommend h2{font-family:var(--display);font-size:26px;margin:0 0 8px}
+.recommend p{margin:0;font-size:16px}
+.recommend .code{display:inline-block;font-family:var(--mono);font-size:17px;background:var(--paper);border:2px dashed var(--ink);padding:6px 14px;margin-top:14px}
+section.contact{margin:38px 0 0;background:var(--card);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:24px;text-align:center}
+section.contact p{font-size:17px;margin:0}
+footer{margin:34px 0 0;font-family:var(--mono);font-size:13px;text-align:center;opacity:.75}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="backlink" href="index.html">&larr; BestQuoteTool home</a><br>
+    <span class="kicker">Website for more than the trades</span>
+    <h1>Best Website Tool</h1>
+    <p class="sub">Your company website, built by filling simple boxes &mdash; no tech skills needed. Your name, your photos, your services, your hours. Everything is editable: change any word or any picture anytime, right from your phone. You have full control.</p>
+    <div class="price-strip">
+      <p class="price-line"><strong>$19/month</strong> &nbsp;Booking included &nbsp;&middot;&nbsp; English &amp; Spanish</p>
+      <p class="price-line">One subscription covers web, desktop, and the Android app.</p>
+    </div>
+  </header>
+
+  <div class="example">
+    <div class="frame">
+      <img src="website-example.webp" alt="An example company website with arrows naming each part: your name, your phrase, your phone, your photo, your services, your work photos, about you, your hours, booking, and the small ad bar">
+      <a class="eye" href="website-preview.html" aria-label="Preview the example website">
+        <svg viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        Preview
+      </a>
+    </div>
+    <p>Every part of the website is a box you fill &mdash; your name, your phone, your photos, your services. Tap <strong>Preview</strong> to see it the way your customers will.</p>
+  </div>
+
+  <div class="blackbox">
+    <h2>Build it yourself with our simple boxes</h2>
+    <p>You fill the boxes, you see it live before it opens. Hosting and set up &mdash; $148, with 3 months upfront.</p>
+    <a class="btn" href="website-build-myself.html">Subscribe &mdash; I build it myself</a>
+  </div>
+
+  <div class="blackbox">
+    <h2>Or let us build it for you</h2>
+    <p>Send us your information and we build and set it up for you, with one of our premium looks. You can edit everything after. Hosting and set up &mdash; $399, with 3 months upfront.</p>
+    <a class="btn" href="website-build-for-me.html">Subscribe &mdash; Build it for me</a>
+  </div>
+  <p class="checkout-line">Secure checkout by Stripe.</p>
+
+  <div class="recommend">
+    <h2>Recommend 5 friends, get a month free</h2>
+    <p>Share your code. When your 5 friends subscribe, your next month is free.</p>
+    <span class="code">Your code: MYCODE-5FREE</span>
+    <p style="margin-top:16px"><a class="btn" href="recommend.html">Open your Recommend page</a></p>
+  </div>
+
+  <section class="contact">
+    <p>Have something to add? <a href="mailto:frankg1718@gmail.com">Contact us</a> &mdash; we like to hear from you. This app is made for the contractor. Make it really yours.</p>
+  </section>
+
+  <footer>Best Website Tool &middot; Part of BestQuoteTool &middot; Your name is yours &mdash; we protect it. The system is ours.<br><a href="account.html">Account</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a></footer>
+</div>
+</body>
+</html>
