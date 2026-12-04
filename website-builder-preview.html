@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Website — Best Website Tool</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Full-page view of the customer's website (record points 36 + 40; Stage 3):
+   the eye door and the publish destination. Reads the builder's saved boxes
+   from this browser and shows the site full, as visitors will see it. */
+:root{
+  --display:'Bricolage Grotesque','Avenir Next','Segoe UI',system-ui,sans-serif;
+  --body:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --paper:#f6f1e6;
+  --ink:#1d1a14;
+  --tape:#f2c230;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--body);background:#e9e2d0;color:var(--ink)}
+.chrome{background:var(--ink);color:var(--paper);padding:12px 16px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5}
+.chrome .back{display:inline-block;font-family:var(--display);font-weight:700;font-size:15px;color:var(--ink);background:var(--tape);border:2px solid var(--ink);padding:7px 14px;text-decoration:none;box-shadow:2px 2px 0 rgba(246,241,230,.85)}
+.chrome span{font-family:var(--mono);font-size:13px;opacity:.85}
+.frame{max-width:860px;margin:22px auto 40px;border:2px solid var(--ink);box-shadow:6px 6px 0 rgba(29,26,20,.35);background:#fff}
+.note{max-width:860px;margin:0 auto 34px;font-family:var(--mono);font-size:13px;text-align:center;opacity:.75;padding:0 16px;line-height:1.55}
+
+/* ===== The customer's website — three looks over the same boxes (same renderer as the builder) ===== */
+.site{background:#fff;color:#1d1a14;font-family:var(--body)}
+.site header{padding:24px 26px 4px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.site .mark{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none}
+.site .mark svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.site h1{font-size:26px;margin:0;line-height:1.05}
+.site .phrase{margin:2px 0 0;font-size:14px;color:#555}
+.site .phonebox{margin-left:auto;text-align:right}
+.site .num{font-size:18px;font-weight:600}
+.site .callbtn{display:inline-block;margin-top:4px;color:#fff;font-weight:600;font-size:14px;padding:7px 18px;border-radius:6px;text-decoration:none}
+.site .hero{display:block;width:100%;height:auto;margin-top:12px}
+.site section{padding:20px 26px 2px}
+.site h2{font-size:14.5px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px;text-align:center}
+.site .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.site .chips span{border-radius:999px;padding:7px 15px;font-size:14.5px}
+.site .gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.site .gallery img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px}
+.site .about p{font-size:15.5px;line-height:1.55;margin:0 auto;max-width:520px}
+.site .hours{text-align:center;font-size:15.5px}
+.site .bookwrap{padding:22px 26px 6px;text-align:center}
+.site .book{display:inline-block;background:var(--tape);color:var(--ink);font-family:var(--display);font-weight:700;font-size:18px;padding:13px 32px;border-radius:8px;text-decoration:none;border:2px solid var(--ink)}
+.site .adbar{margin-top:20px;text-align:center;font-size:13.5px;padding:9px 12px;color:#fff}
+.look-classic .mark{background:#20365c}.look-classic h1{color:#20365c}.look-classic .num{color:#20365c}
+.look-classic .callbtn{background:#20365c}.look-classic h2{color:#20365c}
+.look-classic .chips span{background:#eef1f6}.look-classic .adbar{background:#20365c}
+.look-bold header{background:#1d1a14;padding:22px 26px 16px}
+.look-bold .mark{background:var(--tape)}.look-bold .mark svg{stroke:#1d1a14}
+.look-bold h1{color:#f6f1e6;font-family:var(--display);font-size:30px;text-transform:uppercase;letter-spacing:.01em}
+.look-bold .phrase{color:#f2c230}
+.look-bold .num{color:#f6f1e6}.look-bold .callbtn{background:var(--tape);color:#1d1a14;border-radius:0}
+.look-bold h2{color:#1d1a14;text-align:left;font-size:17px;border-bottom:3px solid var(--tape);padding-bottom:6px}
+.look-bold .chips{justify-content:flex-start}.look-bold .chips span{background:#1d1a14;color:#f6f1e6;border-radius:0}
+.look-bold .about p{margin:0}.look-bold .hours{text-align:left}
+.look-bold .book{border-radius:0}.look-bold .adbar{background:#1d1a14;color:var(--tape)}
+.look-clean{color:#333}
+.look-clean .mark{background:#9aa3ab}.look-clean h1{color:#333;font-weight:600}
+.look-clean .num{color:#333}.look-clean .callbtn{background:#fff;color:#333;border:1.5px solid #9aa3ab}
+.look-clean h2{color:#777;font-weight:500}
+.look-clean .chips span{background:#fff;border:1px solid #d8d8d8}
+.look-clean .gallery img{border-radius:0}
+.look-clean .book{background:#fff;border:1.5px solid #9aa3ab;font-family:var(--body);font-weight:600;border-radius:6px}
+.look-clean .adbar{background:#9aa3ab}
+</style>
+</head>
+<body>
+  <div class="chrome">
+    <a class="back" href="website-builder.html">&larr; Back to the builder</a>
+    <span>Your website &mdash; as your customers see it</span>
+  </div>
+
+  <div class="frame"><div id="pv"></div></div>
+
+  <p class="note">Test stage &mdash; this is your finished website, saved in this browser. When accounts open, it goes public under your own website name, the one we check for you.</p>
+
+<script>
+var KEY='bqt-builder-v1';
+var SAMPLE={look:'classic',company:'Smith Painting & Carpentry',phrase:'Quality painting & carpentry for your home',phone:'(555) 123-4567',hero:'preview-hero.jpg',services:'Painting\nCarpentry\nPlaster\nFlooring',photos:['preview-g1.jpg','preview-g2.jpg','preview-g3.jpg','preview-g4.jpg'],about:'Family-owned contractor with 15+ years experience. We specialize in painting, carpentry, and home repairs. Licensed & insured. Serving local homes with care and quality.',hours:'Mon\u2013Sat 9\u20136 \u00b7 Closed Sunday',booking:true};
+var S;
+try{S=JSON.parse(localStorage.getItem(KEY))||null;}catch(e){S=null;}
+if(!S||typeof S!=='object'||!('company' in S))S=SAMPLE;
+function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function siteHTML(s){
+  var chips=s.services.split('\n').map(function(x){return x.trim();}).filter(Boolean).map(function(x){return '<span>'+esc(x)+'</span>';}).join('');
+  var gal=s.photos.filter(Boolean).map(function(p){return '<img src="'+esc(p)+'" alt="Finished work">';}).join('');
+  var tel=s.phone.replace(/[^0-9+]/g,'');
+  var h='<div class="site look-'+esc(s.look)+'">';
+  h+='<header><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-8.5 8.5a2.1 2.1 0 0 1-3-3L14 4z"/><path d="M13 5l6 6"/></svg></span>';
+  h+='<div><h1>'+esc(s.company)+'</h1><p class="phrase">'+esc(s.phrase)+'</p></div>';
+  h+='<div class="phonebox"><div class="num">'+esc(s.phone)+'</div><a class="callbtn" href="tel:'+esc(tel)+'">Call</a></div></header>';
+  if(s.hero)h+='<img class="hero" src="'+esc(s.hero)+'" alt="Our work">';
+  if(chips)h+='<section><h2>Services</h2><div class="chips">'+chips+'</div></section>';
+  if(gal)h+='<section><h2>Finished work</h2><div class="gallery">'+gal+'</div></section>';
+  if(s.about)h+='<section class="about"><h2>About</h2><p>'+esc(s.about)+'</p></section>';
+  if(s.hours)h+='<section class="hours"><h2>Hours</h2><p><strong>'+esc(s.hours)+'</strong></p></section>';
+  if(s.booking)h+='<div class="bookwrap"><a class="book" href="#">Book a Free Estimate</a></div>';
+  h+='<div class="adbar">This site runs on Best Website Tool</div></div>';
+  return h;
+}
+document.getElementById('pv').innerHTML=siteHTML(S);
+</script>
+</body>
+</html>

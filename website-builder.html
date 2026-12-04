@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Builder — Best Website Tool</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Stage 3 builder (design order 2026-12-03; record point 44): pick a look,
+   fill the boxes, the site builds itself beside them as you type.
+   Everything lives in the visitor's own browser (localStorage) — the same
+   data truth as the quote tool. Publishing here shows the finished site
+   full-page; real names connect when accounts open. */
+:root{
+  --display:'Bricolage Grotesque','Avenir Next','Segoe UI',system-ui,sans-serif;
+  --body:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --paper:#f6f1e6;
+  --ink:#1d1a14;
+  --tape:#f2c230;
+  --card:#fffdf7;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--body);color:var(--ink);background-color:var(--paper);
+  background-image:linear-gradient(rgba(29,26,20,.055) 1px, transparent 1px),linear-gradient(90deg, rgba(29,26,20,.055) 1px, transparent 1px),linear-gradient(rgba(29,26,20,.10) 1px, transparent 1px),linear-gradient(90deg, rgba(29,26,20,.10) 1px, transparent 1px);
+  background-size:24px 24px, 24px 24px, 120px 120px, 120px 120px;background-position:center top}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 64px}
+header{padding:40px 0 8px}
+.backlink{font-family:var(--mono);font-size:13px;color:var(--ink);text-decoration:none;opacity:.75}
+.kicker{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(100deg,#f6cd45,#f2c230 55%,#eebd27);display:inline-block;padding:4px 10px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.3deg);clip-path:polygon(1% 6%,99% 0%,100% 88%,97% 100%,2% 97%,0% 30%);margin-top:16px}
+h1{font-family:var(--display);font-size:clamp(34px,5.6vw,52px);line-height:.98;margin:18px 0 10px;letter-spacing:-.01em}
+.sub{font-size:clamp(16px,2.2vw,19px);max-width:640px;margin:0;line-height:1.45}
+.cols{display:grid;grid-template-columns:400px 1fr;gap:26px;margin-top:30px;align-items:start}
+@media (max-width:900px){.cols{grid-template-columns:1fr}}
+.panel{background:var(--card);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:20px}
+.panel h2{font-family:var(--display);font-size:22px;margin:0 0 6px}
+.panel .hint{font-size:13.5px;opacity:.75;margin:0 0 14px;line-height:1.45}
+.looks{display:flex;gap:10px}
+.look{flex:1;border:2px solid var(--ink);background:#fff;padding:10px 8px;text-align:center;cursor:pointer;font-family:var(--display);font-weight:700;font-size:15px;box-shadow:3px 3px 0 rgba(29,26,20,.35)}
+.look small{display:block;font-family:var(--mono);font-weight:400;font-size:11px;opacity:.7;margin-top:3px}
+.look.on{background:var(--tape);box-shadow:3px 3px 0 var(--ink)}
+.field{margin:0 0 16px}
+.field label{display:block;font-family:var(--display);font-weight:700;font-size:15.5px;margin:0 0 3px}
+.field .fh{font-size:12.5px;opacity:.7;margin:0 0 6px}
+.field input[type=text],.field input[type=tel],.field textarea{width:100%;font-family:var(--body);font-size:15.5px;padding:9px 11px;border:2px solid var(--ink);background:#fff;color:var(--ink)}
+.field textarea{resize:vertical;min-height:64px;line-height:1.45}
+.photoline{display:flex;align-items:center;gap:10px}
+.photoline img{width:64px;height:48px;object-fit:cover;border:2px solid var(--ink);background:#eee}
+.filebtn{display:inline-block;font-family:var(--mono);font-size:12.5px;border:2px solid var(--ink);background:var(--paper);padding:7px 12px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.filebtn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+input[type=file]{display:none}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.slot img{width:100%;height:74px;object-fit:cover;border:2px solid var(--ink);background:#eee;display:block}
+.slot .filebtn{margin-top:6px}
+.switchline{display:flex;align-items:center;gap:12px}
+.switchline input{width:24px;height:24px;accent-color:var(--ink)}
+.previewwrap{position:sticky;top:16px}
+@media (max-width:900px){.previewwrap{position:static}}
+.pvbar{display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);padding:9px 14px;font-family:var(--mono);font-size:12.5px}
+.pvbar svg{width:19px;height:19px;stroke:var(--tape);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pvbar a{margin-left:auto;color:var(--ink);background:var(--tape);font-family:var(--display);font-weight:700;font-size:13.5px;padding:6px 12px;text-decoration:none;border:2px solid var(--ink);white-space:nowrap}
+.pvframe{background:#e9e2d0;border:2px solid var(--ink);border-top:none;padding:16px;max-height:78vh;overflow:auto}
+.blackbox{margin:30px 0 0;text-align:center;background:var(--ink);color:var(--paper);padding:32px 24px;border:2px solid var(--ink)}
+.blackbox h2{font-family:var(--display);font-size:28px;margin:0 0 8px;color:var(--paper)}
+.blackbox p{margin:0 0 18px;font-size:15.5px}
+.btn{display:inline-block;font-family:var(--display);font-weight:700;font-size:17px;color:var(--ink);background:var(--tape);border:2px solid var(--ink);padding:12px 22px;text-decoration:none;box-shadow:3px 3px 0 rgba(246,241,230,.85);cursor:pointer}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(246,241,230,.85)}
+.note{font-size:12.5px;font-family:var(--mono);margin-top:16px;opacity:.8;line-height:1.5}
+footer{margin:34px 0 0;font-family:var(--mono);font-size:13px;text-align:center;opacity:.75}
+::selection{background:var(--tape)}
+
+/* ===== The customer's website — three looks over the same boxes ===== */
+.site{background:#fff;color:#1d1a14;font-family:var(--body)}
+.site header{padding:24px 26px 4px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.site .mark{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none}
+.site .mark svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.site h1{font-size:26px;margin:0;line-height:1.05}
+.site .phrase{margin:2px 0 0;font-size:14px;color:#555}
+.site .phonebox{margin-left:auto;text-align:right}
+.site .num{font-size:18px;font-weight:600}
+.site .callbtn{display:inline-block;margin-top:4px;color:#fff;font-weight:600;font-size:14px;padding:7px 18px;border-radius:6px;text-decoration:none}
+.site .hero{display:block;width:100%;height:auto;margin-top:12px}
+.site section{padding:20px 26px 2px}
+.site h2{font-size:14.5px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px;text-align:center}
+.site .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.site .chips span{border-radius:999px;padding:7px 15px;font-size:14.5px}
+.site .gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.site .gallery img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px}
+.site .about p{font-size:15.5px;line-height:1.55;margin:0 auto;max-width:520px}
+.site .hours{text-align:center;font-size:15.5px}
+.site .bookwrap{padding:22px 26px 6px;text-align:center}
+.site .book{display:inline-block;background:var(--tape);color:var(--ink);font-family:var(--display);font-weight:700;font-size:18px;padding:13px 32px;border-radius:8px;text-decoration:none;border:2px solid var(--ink)}
+.site .adbar{margin-top:20px;text-align:center;font-size:13.5px;padding:9px 12px;color:#fff}
+/* Classic */
+.look-classic .mark{background:#20365c}.look-classic h1{color:#20365c}.look-classic .num{color:#20365c}
+.look-classic .callbtn{background:#20365c}.look-classic h2{color:#20365c}
+.look-classic .chips span{background:#eef1f6}.look-classic .adbar{background:#20365c}
+/* Bold */
+.look-bold{font-family:var(--body)}
+.look-bold header{background:#1d1a14;padding:22px 26px 16px}
+.look-bold .mark{background:var(--tape)}.look-bold .mark svg{stroke:#1d1a14}
+.look-bold h1{color:#f6f1e6;font-family:var(--display);font-size:30px;text-transform:uppercase;letter-spacing:.01em}
+.look-bold .phrase{color:#f2c230}
+.look-bold .num{color:#f6f1e6}.look-bold .callbtn{background:var(--tape);color:#1d1a14;border-radius:0}
+.look-bold h2{color:#1d1a14;text-align:left;font-size:17px;border-bottom:3px solid var(--tape);padding-bottom:6px}
+.look-bold .chips{justify-content:flex-start}.look-bold .chips span{background:#1d1a14;color:#f6f1e6;border-radius:0}
+.look-bold .about p{margin:0}.look-bold .hours{text-align:left}
+.look-bold .book{border-radius:0}.look-bold .adbar{background:#1d1a14;color:var(--tape)}
+/* Clean */
+.look-clean{color:#333}
+.look-clean .mark{background:#9aa3ab}.look-clean h1{color:#333;font-weight:600}
+.look-clean .num{color:#333}.look-clean .callbtn{background:#fff;color:#333;border:1.5px solid #9aa3ab}
+.look-clean h2{color:#777;font-weight:500}
+.look-clean .chips span{background:#fff;border:1px solid #d8d8d8}
+.look-clean .gallery img{border-radius:0}
+.look-clean .book{background:#fff;border:1.5px solid #9aa3ab;font-family:var(--body);font-weight:600;border-radius:6px}
+.look-clean .adbar{background:#9aa3ab}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="backlink" href="website.html">&larr; Best Website Tool</a><br>
+    <span class="kicker">Door 1 &middot; The Builder</span>
+    <h1>Build your website</h1>
+    <p class="sub">Fill the boxes. Your website builds itself beside them, as you type.</p>
+  </header>
+
+  <div class="cols">
+    <div>
+      <div class="panel">
+        <h2>1 &middot; Pick your look</h2>
+        <p class="hint">Switch anytime &mdash; your words and photos carry over. Nothing is retyped.</p>
+        <div class="looks">
+          <button type="button" class="look" data-look="classic">Classic<small>clean &amp; trusted</small></button>
+          <button type="button" class="look" data-look="bold">Bold<small>strong &amp; loud</small></button>
+          <button type="button" class="look" data-look="clean">Clean<small>light &amp; simple</small></button>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:22px">
+        <h2>2 &middot; Fill the boxes</h2>
+        <p class="hint">Everything you type appears in your website on the spot.</p>
+
+        <div class="field">
+          <label for="f-company">Company name</label>
+          <input type="text" id="f-company" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-phrase">Your phrase</label>
+          <p class="fh">The line under your name &mdash; what you want customers to feel.</p>
+          <input type="text" id="f-phrase" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-phone">Phone</label>
+          <p class="fh">Becomes the Call button on your site.</p>
+          <input type="tel" id="f-phone" autocomplete="off">
+        </div>
+        <div class="field">
+          <label>Your photo</label>
+          <p class="fh">The big picture at the top of your site.</p>
+          <div class="photoline">
+            <img id="heroThumb" alt="Your top photo">
+            <label class="filebtn">Choose a photo<input type="file" id="f-hero" accept="image/*"></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-services">Services</label>
+          <p class="fh">One service per line. They become the services row.</p>
+          <textarea id="f-services" rows="4"></textarea>
+        </div>
+        <div class="field">
+          <label>Work photos</label>
+          <p class="fh">Up to 4 photos of your finished work.</p>
+          <div class="slots" id="slots"></div>
+        </div>
+        <div class="field">
+          <label for="f-about">About you</label>
+          <textarea id="f-about" rows="4"></textarea>
+        </div>
+        <div class="field">
+          <label for="f-hours">Hours</label>
+          <input type="text" id="f-hours" autocomplete="off">
+        </div>
+        <div class="field" style="margin-bottom:2px">
+          <label>Booking</label>
+          <div class="switchline">
+            <input type="checkbox" id="f-booking">
+            <span style="font-size:15px">&ldquo;Book a Free Estimate&rdquo; button &mdash; bookings come to your email and your app. No texts, ever.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="blackbox">
+        <h2>3 &middot; Publish</h2>
+        <p>Happy with it? Publish shows your finished website, full-page.</p>
+        <a class="btn" href="website-builder-preview.html">Publish my website</a>
+        <p class="note">Test stage: your site is saved in this browser while you build. When accounts open, this same button connects your real website name &mdash; which we check for you &mdash; and your site goes public under it.</p>
+      </div>
+    </div>
+
+    <div class="previewwrap">
+      <div class="pvbar">
+        <svg viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>LIVE PREVIEW &mdash; this is your website, as you edit it</span>
+        <a href="website-builder-preview.html">Full page</a>
+      </div>
+      <div class="pvframe"><div id="pv"></div></div>
+    </div>
+  </div>
+
+  <footer>Best Website Tool &middot; Part of BestQuoteTool<br><a href="account.html">Account</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a></footer>
+</div>
+
+<script>
+var KEY='bqt-builder-v1';
+var SAMPLE={look:'classic',company:'Smith Painting & Carpentry',phrase:'Quality painting & carpentry for your home',phone:'(555) 123-4567',hero:'preview-hero.jpg',services:'Painting\nCarpentry\nPlaster\nFlooring',photos:['preview-g1.jpg','preview-g2.jpg','preview-g3.jpg','preview-g4.jpg'],about:'Family-owned contractor with 15+ years experience. We specialize in painting, carpentry, and home repairs. Licensed & insured. Serving local homes with care and quality.',hours:'Mon\u2013Sat 9\u20136 \u00b7 Closed Sunday',booking:true};
+var S;
+try{S=JSON.parse(localStorage.getItem(KEY))||null;}catch(e){S=null;}
+if(!S||typeof S!=='object'||!('company' in S))S=JSON.parse(JSON.stringify(SAMPLE));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function siteHTML(s){
+  var chips=s.services.split('\n').map(function(x){return x.trim();}).filter(Boolean).map(function(x){return '<span>'+esc(x)+'</span>';}).join('');
+  var gal=s.photos.filter(Boolean).map(function(p){return '<img src="'+esc(p)+'" alt="Finished work">';}).join('');
+  var tel=s.phone.replace(/[^0-9+]/g,'');
+  var h='<div class="site look-'+esc(s.look)+'">';
+  h+='<header><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-8.5 8.5a2.1 2.1 0 0 1-3-3L14 4z"/><path d="M13 5l6 6"/></svg></span>';
+  h+='<div><h1>'+esc(s.company)+'</h1><p class="phrase">'+esc(s.phrase)+'</p></div>';
+  h+='<div class="phonebox"><div class="num">'+esc(s.phone)+'</div><a class="callbtn" href="tel:'+esc(tel)+'">Call</a></div></header>';
+  if(s.hero)h+='<img class="hero" src="'+esc(s.hero)+'" alt="Our work">';
+  if(chips)h+='<section><h2>Services</h2><div class="chips">'+chips+'</div></section>';
+  if(gal)h+='<section><h2>Finished work</h2><div class="gallery">'+gal+'</div></section>';
+  if(s.about)h+='<section class="about"><h2>About</h2><p>'+esc(s.about)+'</p></section>';
+  if(s.hours)h+='<section class="hours"><h2>Hours</h2><p><strong>'+esc(s.hours)+'</strong></p></section>';
+  if(s.booking)h+='<div class="bookwrap"><a class="book" href="#">Book a Free Estimate</a></div>';
+  h+='<div class="adbar">This site runs on Best Website Tool</div></div>';
+  return h;
+}
+function render(){
+  document.getElementById('pv').innerHTML=siteHTML(S);
+  document.getElementById('heroThumb').src=S.hero||'';
+  document.querySelectorAll('.look').forEach(function(b){b.classList.toggle('on',b.dataset.look===S.look);});
+  var slots=document.getElementById('slots');slots.innerHTML='';
+  for(var i=0;i<4;i++)(function(i){
+    var d=document.createElement('div');d.className='slot';
+    d.innerHTML='<img src="'+esc(S.photos[i]||'')+'" alt="Work photo '+(i+1)+'"><label class="filebtn">Photo '+(i+1)+'<input type="file" accept="image/*" data-slot="'+i+'"></label>';
+    slots.appendChild(d);
+  })(i);
+  slots.querySelectorAll('input[type=file]').forEach(function(inp){inp.addEventListener('change',function(){pickPhoto(inp.files[0],function(url){S.photos[Number(inp.dataset.slot)]=url;save();render();});});});
+}
+function pickPhoto(file,done){
+  if(!file)return;
+  var r=new FileReader();
+  r.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      var max=1100,sc=Math.min(1,max/img.width);
+      var c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      done(c.toDataURL('image/jpeg',0.82));
+    };
+    img.src=r.result;
+  };
+  r.readAsDataURL(file);
+}
+function bind(id,key){var el=document.getElementById(id);el.value=S[key];el.addEventListener('input',function(){S[key]=el.value;save();render();});}
+bind('f-company','company');bind('f-phrase','phrase');bind('f-phone','phone');bind('f-services','services');bind('f-about','about');bind('f-hours','hours');
+var bk=document.getElementById('f-booking');bk.checked=!!S.booking;bk.addEventListener('change',function(){S.booking=bk.checked;save();render();});
+document.getElementById('f-hero').addEventListener('change',function(){var inp=this;pickPhoto(inp.files[0],function(url){S.hero=url;save();render();});});
+document.querySelectorAll('.look').forEach(function(b){b.addEventListener('click',function(){S.look=b.dataset.look;save();render();});});
+save();render();
+</script>
+</body>
+</html>
