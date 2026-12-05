@@ -84,6 +84,25 @@ input[type=file]{display:none}
 .btn{display:inline-block;font-family:var(--display);font-weight:700;font-size:17px;color:var(--ink);background:var(--tape);border:2px solid var(--ink);padding:12px 22px;text-decoration:none;box-shadow:3px 3px 0 rgba(246,241,230,.85);cursor:pointer}
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(246,241,230,.85)}
 .note{font-size:12.5px;font-family:var(--mono);margin-top:16px;opacity:.8;line-height:1.5}
+/* Image-fit service (Stage A4): a paid, hands-on extra at the bottom of
+   the builder. Tape-yellow so it cannot be missed. The flow is fixed:
+   Contact us -> agreement -> I agree -> Pay, in that order. */
+.fitbox{margin:22px 0 0;background:linear-gradient(100deg,#f6cd45,#f2c230 55%,#eebd27);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:22px 20px}
+.fitbox h2{font-family:var(--display);font-size:24px;margin:0 0 8px}
+.fitbox p{font-size:15.5px;line-height:1.5;margin:0 0 12px}
+.fitbox .fitrate{background:rgba(255,253,247,.65);border:2px solid var(--ink);padding:10px 12px}
+.fitbtn{display:inline-block;font-family:var(--display);font-weight:700;font-size:16.5px;color:var(--paper);background:var(--ink);border:2px solid var(--ink);padding:11px 20px;box-shadow:3px 3px 0 rgba(29,26,20,.4);cursor:pointer}
+.fitbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(29,26,20,.4)}
+.fitpanel{margin-top:16px;background:var(--card);border:2px solid var(--ink);padding:16px}
+.fitpanel h3{font-family:var(--display);font-size:17px;margin:0 0 8px}
+.fitpanel p{font-size:14.5px;margin:0 0 10px}
+.fitpanel ul{margin:0 0 12px;padding-left:20px;font-size:14.5px;line-height:1.5}
+.fitpanel li{margin:0 0 6px}
+.fitagree{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;margin:0 0 14px;cursor:pointer}
+.fitagree input{width:24px;height:24px;accent-color:var(--ink);flex:none}
+.fitpay:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.fitpay:disabled:active{transform:none}
+.fitbox .fitnote{font-size:12.5px;font-family:var(--mono);margin:12px 0 0;opacity:.8;line-height:1.5}
 footer{margin:34px 0 0;font-family:var(--mono);font-size:13px;text-align:center;opacity:.75}
 ::selection{background:var(--tape)}
 
@@ -187,6 +206,25 @@ footer{margin:34px 0 0;font-family:var(--mono);font-size:13px;text-align:center;
         <p>Happy with it? Publish shows your finished website, full-page.</p>
         <a class="btn" href="website-builder-preview.html">Publish my website</a>
         <p class="note">Test stage: your site is saved in this browser while you build. When accounts open, this same button connects your real website name &mdash; which we check for you &mdash; and your site goes public under it.</p>
+      </div>
+
+      <div class="fitbox">
+        <h2>Photos not fitting right?</h2>
+        <p>The builder fits your photos automatically, and that part is always free. But if a photo matters and you want it perfect, we can fit it for you: send us the photos, we adjust them on our side, and we upload them into your website for you.</p>
+        <p class="fitrate">Fitted photos count as edits in our help pack: <strong>$60 for up to 4 edits</strong> &mdash; one fitted photo is one edit.</p>
+        <button type="button" class="fitbtn" id="fitContact">Contact us</button>
+        <div class="fitpanel" id="fitPanel" hidden>
+          <h3>Before we start &mdash; the agreement</h3>
+          <ul>
+            <li><strong>What we do:</strong> you send us the photos you want fitted. We adjust each one so it sits right in its frame, and we upload it into your website builder for you.</li>
+            <li><strong>What it costs:</strong> the help pack is $60 for up to 4 edits. One fitted photo counts as one edit.</li>
+            <li><strong>Your photos stay yours:</strong> after we upload them, you can change or replace any photo yourself, any time &mdash; nothing is locked in.</li>
+            <li><strong>Payment comes first:</strong> we start the fitting work once the pack is paid.</li>
+          </ul>
+          <label class="fitagree"><input type="checkbox" id="fitAgree"> I agree to these terms.</label>
+          <button type="button" class="fitbtn fitpay" id="fitPay" disabled>Pay &mdash; $60</button>
+          <p class="fitnote" id="fitNote">Test stage: payments open when accounts launch. Nothing is charged here &mdash; this button shows where paying will happen.</p>
+        </div>
       </div>
     </div>
 
@@ -336,6 +374,17 @@ document.getElementById('addProj').addEventListener('click',function(){
   S.projects.push({title:'',desc:'',link:'',before:[],after:[]});save();renderEditor();syncChrome();
 });
 save();render();
+/* Image-fit service (Stage A4): Contact us opens the agreement in place;
+   the Pay button stays off until the I-agree box is checked. UI-only —
+   nothing here reads or writes the saved builder state. */
+var fitPanel=document.getElementById('fitPanel'),fitContact=document.getElementById('fitContact'),fitAgree=document.getElementById('fitAgree'),fitPay=document.getElementById('fitPay'),fitNote=document.getElementById('fitNote');
+fitContact.addEventListener('click',function(){
+  var opening=fitPanel.hidden;
+  fitPanel.hidden=!opening;
+  fitContact.textContent=opening?'Close':'Contact us';
+});
+fitAgree.addEventListener('change',function(){fitPay.disabled=!fitAgree.checked;});
+fitPay.addEventListener('click',function(){fitNote.textContent='Test stage: payments open when accounts launch, so nothing was charged. At launch, paying here starts your fitting work.';});
 </script>
 </body>
 </html>
