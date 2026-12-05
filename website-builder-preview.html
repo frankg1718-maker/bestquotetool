@@ -48,6 +48,16 @@ body{font-family:var(--body);background:#e9e2d0;color:var(--ink)}
 .site .bookwrap{padding:22px 26px 6px;text-align:center}
 .site .book{display:inline-block;background:var(--tape);color:var(--ink);font-family:var(--display);font-weight:700;font-size:18px;padding:13px 32px;border-radius:8px;text-decoration:none;border:2px solid var(--ink)}
 .site .adbar{margin-top:20px;text-align:center;font-size:13.5px;padding:9px 12px;color:#fff}
+/* ===== Reviews (Stage B, record point 64): a stack — the phrase link
+   "See What Our Customers Say" on top, one "Give Us Your Feedback" button
+   under it. No review text ever lives on the site itself. ===== */
+.site .revstack{text-align:center;padding:4px 0 12px}
+.site .revphrase{display:block;font-family:var(--display);font-weight:700;font-size:19.5px;color:#20365c;text-decoration:underline;text-underline-offset:4px}
+.site .revbtn{display:inline-block;margin-top:13px;background:#20365c;color:#fff;font-family:var(--display);font-weight:700;font-size:16.5px;padding:11px 28px;border-radius:6px;text-decoration:none;border:2px solid #20365c}
+.look-bold .revphrase{color:#1d1a14}
+.look-bold .revbtn{background:var(--tape);color:#1d1a14;border-color:#1d1a14;border-radius:0;text-transform:uppercase}
+.look-clean .revphrase{color:#333;font-family:var(--body);font-weight:600}
+.look-clean .revbtn{background:#fff;color:#333;border:1.5px solid #9aa3ab;font-family:var(--body);font-weight:600}
 /* ===== Projects (Stage A): three layouts over one frame.
    Frame rule: title band on top, picture in the middle, description band
    at the bottom — bands always reserved so rows stay level. ===== */
@@ -142,7 +152,7 @@ var SAMPLE_PROJECTS=[
   {title:'Bedroom built-ins',desc:'Custom shelves and cabinets, built on site.',link:'',before:[],after:['preview-g1.jpg']},
   {title:'Hallway & stairs',desc:'Plaster repair and a two-tone finish.',link:'',before:[],after:['preview-g3.jpg']}
 ];
-var SAMPLE={look:'classic',company:'Smith Painting & Carpentry',phrase:'Quality painting & carpentry for your home',phone:'(555) 123-4567',hero:'preview-hero.jpg',services:'Painting\nCarpentry\nPlaster\nFlooring',projects:SAMPLE_PROJECTS,playout:'squares',bsPos:'under',bsSmall:3,bsFlip:false,storySide:'left',about:'Family-owned contractor with 15+ years experience. We specialize in painting, carpentry, and home repairs. Licensed & insured. Serving local homes with care and quality.',hours:'Mon\u2013Sat 9\u20136 \u00b7 Closed Sunday',booking:true};
+var SAMPLE={look:'classic',company:'Smith Painting & Carpentry',phrase:'Quality painting & carpentry for your home',phone:'(555) 123-4567',hero:'preview-hero.jpg',services:'Painting\nCarpentry\nPlaster\nFlooring',projects:SAMPLE_PROJECTS,playout:'squares',bsPos:'under',bsSmall:3,bsFlip:false,storySide:'left',about:'Family-owned contractor with 15+ years experience. We specialize in painting, carpentry, and home repairs. Licensed & insured. Serving local homes with care and quality.',hours:'Mon\u2013Sat 9\u20136 \u00b7 Closed Sunday',booking:true,reviewsOn:true,reviewsRead:'https://www.google.com/maps/search/?api=1&query=Smith+Painting+%26+Carpentry',reviewsWrite:'https://www.google.com/maps/search/?api=1&query=Smith+Painting+%26+Carpentry'};
 var S;
 try{S=JSON.parse(localStorage.getItem(KEY))||null;}catch(e){S=null;}
 if(!S||typeof S!=='object'||!('company' in S))S=JSON.parse(JSON.stringify(SAMPLE));
@@ -160,6 +170,11 @@ function norm(s){
   s.bsFlip=!!s.bsFlip;
   if(['left','right'].indexOf(s.storySide)<0)s.storySide='left';
   delete s.photos;
+  /* Stage B: reviews fields. A state saved before they existed defaults
+     the block OFF, so nobody's site changes shape unasked. */
+  s.reviewsOn=s.reviewsOn===undefined?false:!!s.reviewsOn;
+  if(typeof s.reviewsRead!=='string')s.reviewsRead='';
+  if(typeof s.reviewsWrite!=='string')s.reviewsWrite='';
   return s;
 }
 S=norm(S);
@@ -219,6 +234,17 @@ function projectsSection(s){
   if(ps.length>n)h+='<div class="morewrap"><a class="morebtn" href="'+LINKBASE+'#projects">More projects</a></div>';
   return h+'</section>';
 }
+/* Reviews stack (Stage B, point 64): phrase link to READ reviews on
+   Google, one button to WRITE one. Renders only when the block is on and
+   the read link exists; a missing write link shows the phrase alone. */
+function reviewsHTML(s){
+  var read=(s.reviewsRead||'').trim();
+  if(!s.reviewsOn||!read)return '';
+  var write=(s.reviewsWrite||'').trim();
+  var h='<section class="reviews"><div class="revstack"><a class="revphrase" href="'+esc(read)+'" target="_blank" rel="noopener">See What Our Customers Say</a>';
+  if(write)h+='<a class="revbtn" href="'+esc(write)+'" target="_blank" rel="noopener">Give Us Your Feedback</a>';
+  return h+'</div></section>';
+}
 function tailHTML(s){
   var h='';
   if(s.booking)h+='<div class="bookwrap"><a class="book" href="#">Book a Free Estimate</a></div>';
@@ -230,6 +256,7 @@ function siteHTML(s){
   if(s.hero)h+='<img class="hero" src="'+esc(s.hero)+'" alt="Our work">';
   if(chips)h+='<section><h2>Services</h2><div class="chips">'+chips+'</div></section>';
   h+=projectsSection(s);
+  h+=reviewsHTML(s);
   if(s.about)h+='<section class="about"><h2>About</h2><p>'+esc(s.about)+'</p></section>';
   if(s.hours)h+='<section class="hours"><h2>Hours</h2><p><strong>'+esc(s.hours)+'</strong></p></section>';
   return h+tailHTML(s);

@@ -153,6 +153,19 @@ footer{margin:34px 0 0;font-family:var(--mono);font-size:13px;text-align:center;
           <div class="addline"><button type="button" class="filebtn" id="addProj">+ Add a project</button> <span class="fh" id="projCount" style="margin:0"></span></div>
         </div>
         <div class="field">
+          <label>Reviews</label>
+          <p class="fh">Two links: one where customers read your reviews on Google, one where they write one. Nothing else shows &mdash; the reviews themselves stay on Google.</p>
+          <div class="switchline">
+            <input type="checkbox" id="f-reviewsOn">
+            <span style="font-size:15px">Show the reviews block on my site</span>
+          </div>
+          <label for="f-reviewsRead" style="margin-top:12px">Your Google reviews link (read)</label>
+          <input type="text" id="f-reviewsRead" placeholder="https://&hellip;" autocomplete="off">
+          <label for="f-reviewsWrite" style="margin-top:12px">Your Google review form link (write)</label>
+          <input type="text" id="f-reviewsWrite" placeholder="https://&hellip;" autocomplete="off">
+          <p class="fh" style="margin:8px 0 0">At setup, we check these links land on your own Google listing.</p>
+        </div>
+        <div class="field">
           <label for="f-about">About you</label>
           <textarea id="f-about" rows="4"></textarea>
         </div>
@@ -194,7 +207,7 @@ var SAMPLE_PROJECTS=[
   {title:'Bedroom built-ins',desc:'Custom shelves and cabinets, built on site.',link:'',before:[],after:['preview-g1.jpg']},
   {title:'Hallway & stairs',desc:'Plaster repair and a two-tone finish.',link:'',before:[],after:['preview-g3.jpg']}
 ];
-var SAMPLE={look:'classic',company:'Smith Painting & Carpentry',phrase:'Quality painting & carpentry for your home',phone:'(555) 123-4567',hero:'preview-hero.jpg',services:'Painting\nCarpentry\nPlaster\nFlooring',projects:SAMPLE_PROJECTS,playout:'squares',bsPos:'under',bsSmall:3,bsFlip:false,storySide:'left',about:'Family-owned contractor with 15+ years experience. We specialize in painting, carpentry, and home repairs. Licensed & insured. Serving local homes with care and quality.',hours:'Mon\u2013Sat 9\u20136 \u00b7 Closed Sunday',booking:true};
+var SAMPLE={look:'classic',company:'Smith Painting & Carpentry',phrase:'Quality painting & carpentry for your home',phone:'(555) 123-4567',hero:'preview-hero.jpg',services:'Painting\nCarpentry\nPlaster\nFlooring',projects:SAMPLE_PROJECTS,playout:'squares',bsPos:'under',bsSmall:3,bsFlip:false,storySide:'left',about:'Family-owned contractor with 15+ years experience. We specialize in painting, carpentry, and home repairs. Licensed & insured. Serving local homes with care and quality.',hours:'Mon\u2013Sat 9\u20136 \u00b7 Closed Sunday',booking:true,reviewsOn:true,reviewsRead:'https://www.google.com/maps/search/?api=1&query=Smith+Painting+%26+Carpentry',reviewsWrite:'https://www.google.com/maps/search/?api=1&query=Smith+Painting+%26+Carpentry'};
 var S;
 try{S=JSON.parse(localStorage.getItem(KEY))||null;}catch(e){S=null;}
 if(!S||typeof S!=='object'||!('company' in S))S=JSON.parse(JSON.stringify(SAMPLE));
@@ -213,6 +226,11 @@ function norm(s){
   s.bsFlip=!!s.bsFlip;
   if(['left','right'].indexOf(s.storySide)<0)s.storySide='left';
   delete s.photos;
+  /* Stage B: reviews fields. A state saved before they existed defaults
+     the block OFF, so nobody's site changes shape unasked. */
+  s.reviewsOn=s.reviewsOn===undefined?false:!!s.reviewsOn;
+  if(typeof s.reviewsRead!=='string')s.reviewsRead='';
+  if(typeof s.reviewsWrite!=='string')s.reviewsWrite='';
   return s;
 }
 S=norm(S);
@@ -237,7 +255,8 @@ function renderEditor(){
     +'</div>'
     +'<label>Title</label><input type="text" data-pk="title" value="'+esc(p.title)+'" autocomplete="off">'
     +'<label>The story of this job</label><textarea data-pk="desc" rows="3">'+esc(p.desc)+'</textarea>'
-    +'<label>Link (optional — shown in Picture + Story)</label><input type="text" data-pk="link" value="'+esc(p.link)+'" placeholder="https://…" autocomplete="off">'
+    +'<label>Link</label><input type="text" data-pk="link" value="'+esc(p.link)+'" autocomplete="off">'
+    +'<p class="fh" style="margin:8px 0 0">Optional — link this project to its Facebook or Instagram post.</p>'
     +'<label>Before photos (up to 2)</label><div class="slots">'+photoSlots('before',p.before,2)+'</div>'
     +'<label>After photos (up to 6)</label><div class="slots">'+photoSlots('after',p.after,6)+'</div>'
     +'</div>';
@@ -264,6 +283,8 @@ function pickPhoto(file,done){
 function bind(id,key){var el=document.getElementById(id);el.value=S[key];el.addEventListener('input',function(){S[key]=el.value;save();syncChrome();});}
 bind('f-company','company');bind('f-phrase','phrase');bind('f-phone','phone');bind('f-services','services');bind('f-about','about');bind('f-hours','hours');
 var bk=document.getElementById('f-booking');bk.checked=!!S.booking;bk.addEventListener('change',function(){S.booking=bk.checked;save();syncChrome();});
+bind('f-reviewsRead','reviewsRead');bind('f-reviewsWrite','reviewsWrite');
+var rv=document.getElementById('f-reviewsOn');rv.checked=!!S.reviewsOn;rv.addEventListener('change',function(){S.reviewsOn=rv.checked;save();syncChrome();});
 document.getElementById('f-hero').addEventListener('change',function(){var inp=this;pickPhoto(inp.files[0],function(url){S.hero=url;save();syncChrome();});});
 document.querySelectorAll('.look').forEach(function(b){b.addEventListener('click',function(){S.look=b.dataset.look;save();syncChrome();});});
 /* Projects editor wiring. Text boxes update state + preview only (the editor
