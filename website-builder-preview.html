@@ -104,6 +104,18 @@ body{font-family:var(--body);background:#e9e2d0;color:var(--ink)}
    photo — the .bigpic class no longer changes the ratio. */
 .site .projdesc{font-size:16px;line-height:1.6;max-width:560px;margin:14px auto 0;text-align:center}
 .site .projdesc a{font-weight:600}
+/* Stage A5 (record point 76): the project page carries no "More about
+   this project" click — the project itself is the display. Its two ways
+   onward are the small tape-yellow "Check for more projects" bar and
+   Book a Free Estimate; the project's own social link, when filled,
+   sits as one small quiet line at the very bottom, after Book. */
+.site .morebarwrap{text-align:center;padding:20px 0 2px}
+.site .morebar{display:block;background:var(--tape);color:var(--ink);font-family:var(--display);font-weight:700;font-size:15.5px;padding:11px 16px;border:2px solid var(--ink);border-radius:6px;text-decoration:none;box-shadow:2px 2px 0 rgba(29,26,20,.3)}
+.site .projlink{text-align:center;font-size:13.5px;margin:2px 0 0;padding:0 16px 4px}
+.site .projlink a{color:#6b6455;text-decoration:underline;text-underline-offset:3px}
+.look-bold .morebar{border-radius:0;text-transform:uppercase}
+.look-clean .morebar{border:1.5px solid #9aa3ab;font-family:var(--body);font-weight:600}
+.look-clean .projlink a{color:#8a9299}
 /* Projects in the three looks */
 .look-bold .pcard{border:3px solid #1d1a14;border-radius:0}
 .look-bold .pband-t{background:var(--tape);color:#1d1a14;text-transform:uppercase}
@@ -267,10 +279,21 @@ function reviewsHTML(s){
   if(write)h+='<a class="revbtn" href="'+esc(write)+'" target="_blank" rel="noopener">Give Us Your Feedback</a>';
   return h+'</div></section>';
 }
-function tailHTML(s){
+function tailHTML(s,proj){
   var h='';
   if(s.booking)h+='<div class="bookwrap"><a class="book" href="#">Book a Free Estimate</a></div>';
+  /* Stage A5: on a project page, the project's own social link (when
+     filled) is one small quiet line at the very bottom, after Book —
+     it stays with its project. Other views pass no project: no line. */
+  if(proj&&(proj.link||'').trim())h+='<p class="projlink"><a href="'+esc(proj.link)+'" target="_blank" rel="noopener">'+esc(projLinkLabel(proj.link))+' &#8250;</a></p>';
   return h+'<div class="adbar">This site runs on Best Website Tool</div></div>';
+}
+/* Stage A5: the bottom line names its destination — the post about this
+   project on the customer's own Facebook or Instagram. */
+function projLinkLabel(u){
+  if(/facebook\.com/i.test(u))return 'See this project on Facebook';
+  if(/instagram\.com/i.test(u))return 'See this project on Instagram';
+  return "See this project's post";
 }
 function siteHTML(s){
   var chips=s.services.split('\n').map(function(x){return x.trim();}).filter(Boolean).map(function(x){return '<span>'+esc(x)+'</span>';}).join('');
@@ -299,9 +322,13 @@ function projectHTML(s,i){
     +'<h2>'+esc(p.title||'Project')+'</h2>'
     +picHTML(p,true,'')
     +(p.desc?'<p class="projdesc">'+esc(p.desc)+'</p>':'')
-    +(p.link?'<p class="projdesc"><a href="'+esc(p.link)+'" target="_blank" rel="noopener">More about this project &#8250;</a></p>':'')
+    /* Stage A5: no "More about this project" click here — the visitor
+       already clicked this project; it is the display. The way onward
+       is the yellow "Check for more projects" bar; Book and the
+       project's own social line come from the tail, in that order. */
+    +'<div class="morebarwrap"><a class="morebar" href="'+LINKBASE+'#projects">Check for more projects</a></div>'
     +'</section>';
-  return h+tailHTML(s);
+  return h+tailHTML(s,p);
 }
 function route(){
   var m=location.hash.match(/^#project-(\d+)$/);
