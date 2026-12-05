@@ -58,6 +58,14 @@ body{font-family:var(--body);background:#e9e2d0;color:var(--ink)}
 .look-bold .revbtn{background:var(--tape);color:#1d1a14;border-color:#1d1a14;border-radius:0;text-transform:uppercase}
 .look-clean .revphrase{color:#333;font-family:var(--body);font-weight:600}
 .look-clean .revbtn{background:#fff;color:#333;border:1.5px solid #9aa3ab;font-family:var(--body);font-weight:600}
+/* ===== Service area (record points 90–92): ONE quiet clickable line
+   under Services — "See the towns we serve ›" — opens the full towns
+   list on its own page (#areas). The list never crowds the home page. ===== */
+.site .areawrap{text-align:center;padding:14px 0 2px}
+.site .arealine{font-family:var(--display);font-weight:700;font-size:16.5px;color:#20365c;text-decoration:underline;text-underline-offset:4px}
+.look-bold .arealine{color:#1d1a14}
+.look-clean .arealine{color:#333;font-family:var(--body);font-weight:600}
+.site .townlist{list-style:none;margin:0;padding:0 0 16px;text-align:center;font-size:16px;line-height:1.75}
 /* ===== Projects (Stage A): three layouts over one frame.
    Frame rule: title band on top, picture in the middle, description band
    at the bottom — bands always reserved so rows stay level. ===== */
@@ -169,7 +177,7 @@ var SAMPLE_PROJECTS=[
   {title:'Bedroom built-ins',desc:'Custom shelves and cabinets, built on site.',link:'',before:[],after:['preview-g1.jpg']},
   {title:'Hallway & stairs',desc:'Plaster repair and a two-tone finish.',link:'',before:[],after:['preview-g3.jpg']}
 ];
-var SAMPLE={look:'classic',company:'Smith Painting & Carpentry',phrase:'Quality painting & carpentry for your home',phone:'(555) 123-4567',hero:'preview-hero.jpg',services:'Painting\nCarpentry\nPlaster\nFlooring',projects:SAMPLE_PROJECTS,playout:'squares',bsPos:'under',bsSmall:3,bsFlip:false,storySide:'left',about:'Family-owned contractor with 15+ years experience. We specialize in painting, carpentry, and home repairs. Licensed & insured. Serving local homes with care and quality.',hours:'Mon\u2013Sat 9\u20136 \u00b7 Closed Sunday',booking:true,reviewsOn:true,reviewsRead:'https://www.google.com/maps/search/?api=1&query=Smith+Painting+%26+Carpentry',reviewsWrite:'https://www.google.com/maps/search/?api=1&query=Smith+Painting+%26+Carpentry'};
+var SAMPLE={look:'classic',company:'Smith Painting & Carpentry',phrase:'Quality painting & carpentry for your home',phone:'(555) 123-4567',hero:'preview-hero.jpg',services:'Painting\nCarpentry\nPlaster\nFlooring',towns:'Yonkers\nMount Vernon\nNew Rochelle\nWhite Plains',projects:SAMPLE_PROJECTS,playout:'squares',bsPos:'under',bsSmall:3,bsFlip:false,storySide:'left',about:'Family-owned contractor with 15+ years experience. We specialize in painting, carpentry, and home repairs. Licensed & insured. Serving local homes with care and quality.',hours:'Mon\u2013Sat 9\u20136 \u00b7 Closed Sunday',booking:true,reviewsOn:true,reviewsRead:'https://www.google.com/maps/search/?api=1&query=Smith+Painting+%26+Carpentry',reviewsWrite:'https://www.google.com/maps/search/?api=1&query=Smith+Painting+%26+Carpentry'};
 var S;
 try{S=JSON.parse(localStorage.getItem(KEY))||null;}catch(e){S=null;}
 if(!S||typeof S!=='object'||!('company' in S))S=JSON.parse(JSON.stringify(SAMPLE));
@@ -192,6 +200,9 @@ function norm(s){
   s.reviewsOn=s.reviewsOn===undefined?false:!!s.reviewsOn;
   if(typeof s.reviewsRead!=='string')s.reviewsRead='';
   if(typeof s.reviewsWrite!=='string')s.reviewsWrite='';
+  /* Service area (points 90–92): one string, one town per line. Old
+     saved states default to empty — no clickable line unasked. */
+  if(typeof s.towns!=='string')s.towns='';
   return s;
 }
 S=norm(S);
@@ -279,6 +290,23 @@ function reviewsHTML(s){
   if(write)h+='<a class="revbtn" href="'+esc(write)+'" target="_blank" rel="noopener">Give Us Your Feedback</a>';
   return h+'</div></section>';
 }
+/* Service area (record points 90–92): the towns live in one box, one
+   per line. The home page carries only the clickable line; the full
+   list sits on its own page (#areas), like More Projects. */
+function townList(s){
+  return String(s.towns||'').split('\n').map(function(x){return x.trim();}).filter(Boolean);
+}
+function areasLineHTML(s){
+  if(!townList(s).length)return '';
+  return '<section class="areawrap"><a class="arealine" href="'+LINKBASE+'#areas">See the towns we serve &#8250;</a></section>';
+}
+function areasHTML(s){
+  var h='<div class="site look-'+esc(s.look)+'">'+headHTML(s);
+  h+='<section><a class="viewback" href="#site">&larr; Back to the website</a><h2>Towns we serve</h2>'
+    +'<ul class="townlist">'+townList(s).map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'
+    +'<a class="viewback" href="#site">&larr; Back to the website</a></section>';
+  return h+tailHTML(s);
+}
 function tailHTML(s,proj){
   var h='';
   if(s.booking)h+='<div class="bookwrap"><a class="book" href="#">Book a Free Estimate</a></div>';
@@ -300,6 +328,7 @@ function siteHTML(s){
   var h='<div class="site look-'+esc(s.look)+'">'+headHTML(s);
   if(s.hero)h+='<img class="hero" src="'+esc(s.hero)+'" alt="Our work">';
   if(chips)h+='<section><h2>Services</h2><div class="chips">'+chips+'</div></section>';
+  h+=areasLineHTML(s);
   h+=projectsSection(s);
   h+=reviewsHTML(s);
   if(s.about)h+='<section class="about"><h2>About</h2><p>'+esc(s.about)+'</p></section>';
@@ -334,6 +363,7 @@ function route(){
   var m=location.hash.match(/^#project-(\d+)$/);
   if(m)document.getElementById('pv').innerHTML=projectHTML(S,+m[1]);
   else if(location.hash==='#projects')document.getElementById('pv').innerHTML=moreHTML(S);
+  else if(location.hash==='#areas')document.getElementById('pv').innerHTML=areasHTML(S);
   else document.getElementById('pv').innerHTML=siteHTML(S);
   window.scrollTo(0,0);
 }

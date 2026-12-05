@@ -161,6 +161,11 @@ footer{margin:34px 0 0;font-family:var(--mono);font-size:13px;text-align:center;
           <textarea id="f-services" rows="4"></textarea>
         </div>
         <div class="field">
+          <label for="f-towns">Towns you serve</label>
+          <p class="fh">One town per line &mdash; these show on your site as the towns you serve.</p>
+          <textarea id="f-towns" rows="4"></textarea>
+        </div>
+        <div class="field">
           <label>Projects</label>
           <p class="fh">Your finished jobs — up to 9. Each one gets its own page on your site.</p>
           <div class="playtabs" id="playtabs">
@@ -211,15 +216,15 @@ footer{margin:34px 0 0;font-family:var(--mono);font-size:13px;text-align:center;
       <div class="fitbox">
         <h2>Photos not fitting right?</h2>
         <p>The builder fits your photos automatically, and that part is always free. But if a photo matters and you want it perfect, we can fit it for you: send us the photos, we adjust them on our side, and we upload them into your website for you.</p>
-        <p class="fitrate">Fitted photos count as edits in our help pack: <strong>$60 for up to 4 edits on the main page</strong> &mdash; one fitted photo is one edit.</p>
+        <p class="fitrate">One project fitted (up to 8 photos) — <strong>$60</strong>. Each extra project <strong>$40</strong>. Top banner <strong>$75</strong>.</p>
         <button type="button" class="fitbtn" id="fitContact">Contact us</button>
         <div class="fitpanel" id="fitPanel" hidden>
           <h3>Before we start &mdash; the agreement</h3>
           <ul>
             <li><strong>What we do:</strong> you send us the photos you want fitted. We adjust each one so it sits right in its frame, and we upload it into your website builder for you.</li>
-            <li><strong>What it costs:</strong> the help pack is $60 for up to 4 edits on the main page. One fitted photo counts as one edit.</li>
+            <li><strong>What it costs:</strong> $60 minimum for our hands-on work on the main page. One project fitted (up to 8 photos) $60 · each extra project $40 · top banner $75.</li>
             <li><strong>Your photos stay yours:</strong> after we upload them, you can change or replace any photo yourself, any time &mdash; nothing is locked in.</li>
-            <li><strong>Payment comes first:</strong> we start the fitting work once the pack is paid.</li>
+            <li><strong>Payment comes first:</strong> we start the fitting work once the job is paid.</li>
           </ul>
           <label class="fitagree"><input type="checkbox" id="fitAgree"> I agree to these terms.</label>
           <button type="button" class="fitbtn fitpay" id="fitPay" disabled>Pay &mdash; $60</button>
@@ -245,7 +250,7 @@ var SAMPLE_PROJECTS=[
   {title:'Bedroom built-ins',desc:'Custom shelves and cabinets, built on site.',link:'',before:[],after:['preview-g1.jpg']},
   {title:'Hallway & stairs',desc:'Plaster repair and a two-tone finish.',link:'',before:[],after:['preview-g3.jpg']}
 ];
-var SAMPLE={look:'classic',company:'Smith Painting & Carpentry',phrase:'Quality painting & carpentry for your home',phone:'(555) 123-4567',hero:'preview-hero.jpg',services:'Painting\nCarpentry\nPlaster\nFlooring',projects:SAMPLE_PROJECTS,playout:'squares',bsPos:'under',bsSmall:3,bsFlip:false,storySide:'left',about:'Family-owned contractor with 15+ years experience. We specialize in painting, carpentry, and home repairs. Licensed & insured. Serving local homes with care and quality.',hours:'Mon\u2013Sat 9\u20136 \u00b7 Closed Sunday',booking:true,reviewsOn:true,reviewsRead:'https://www.google.com/maps/search/?api=1&query=Smith+Painting+%26+Carpentry',reviewsWrite:'https://www.google.com/maps/search/?api=1&query=Smith+Painting+%26+Carpentry'};
+var SAMPLE={look:'classic',company:'Smith Painting & Carpentry',phrase:'Quality painting & carpentry for your home',phone:'(555) 123-4567',hero:'preview-hero.jpg',services:'Painting\nCarpentry\nPlaster\nFlooring',towns:'Yonkers\nMount Vernon\nNew Rochelle\nWhite Plains',projects:SAMPLE_PROJECTS,playout:'squares',bsPos:'under',bsSmall:3,bsFlip:false,storySide:'left',about:'Family-owned contractor with 15+ years experience. We specialize in painting, carpentry, and home repairs. Licensed & insured. Serving local homes with care and quality.',hours:'Mon\u2013Sat 9\u20136 \u00b7 Closed Sunday',booking:true,reviewsOn:true,reviewsRead:'https://www.google.com/maps/search/?api=1&query=Smith+Painting+%26+Carpentry',reviewsWrite:'https://www.google.com/maps/search/?api=1&query=Smith+Painting+%26+Carpentry'};
 var S;
 try{S=JSON.parse(localStorage.getItem(KEY))||null;}catch(e){S=null;}
 if(!S||typeof S!=='object'||!('company' in S))S=JSON.parse(JSON.stringify(SAMPLE));
@@ -269,6 +274,10 @@ function norm(s){
   s.reviewsOn=s.reviewsOn===undefined?false:!!s.reviewsOn;
   if(typeof s.reviewsRead!=='string')s.reviewsRead='';
   if(typeof s.reviewsWrite!=='string')s.reviewsWrite='';
+  /* Service area (record points 90–92): one string, one town per line.
+     A state saved before it existed defaults to empty, so no site
+     gains the clickable line unasked. */
+  if(typeof s.towns!=='string')s.towns='';
   return s;
 }
 S=norm(S);
@@ -334,7 +343,7 @@ function pickPhoto(file,done,crop43){
   r.readAsDataURL(file);
 }
 function bind(id,key){var el=document.getElementById(id);el.value=S[key];el.addEventListener('input',function(){S[key]=el.value;save();syncChrome();});}
-bind('f-company','company');bind('f-phrase','phrase');bind('f-phone','phone');bind('f-services','services');bind('f-about','about');bind('f-hours','hours');
+bind('f-company','company');bind('f-phrase','phrase');bind('f-phone','phone');bind('f-services','services');bind('f-towns','towns');bind('f-about','about');bind('f-hours','hours');
 var bk=document.getElementById('f-booking');bk.checked=!!S.booking;bk.addEventListener('change',function(){S.booking=bk.checked;save();syncChrome();});
 bind('f-reviewsRead','reviewsRead');bind('f-reviewsWrite','reviewsWrite');
 var rv=document.getElementById('f-reviewsOn');rv.checked=!!S.reviewsOn;rv.addEventListener('change',function(){S.reviewsOn=rv.checked;save();syncChrome();});
