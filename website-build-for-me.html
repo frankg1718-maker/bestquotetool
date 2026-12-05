@@ -43,6 +43,28 @@ section.box p{font-size:16px;line-height:1.6;margin:0 0 10px}
 .blackbox p{margin:0 0 20px;font-size:16px}
 .blackbox .btn{box-shadow:3px 3px 0 rgba(246,241,230,.85)}
 .note{font-size:13px;font-family:var(--mono);margin-top:22px;opacity:.8}
+/* Stage C — Bring your name: road cards */
+.roads{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:4px 0 14px}
+@media(max-width:720px){.roads{grid-template-columns:1fr}}
+.road{border:2px solid var(--ink);background:#fff;padding:18px;box-shadow:4px 4px 0 var(--ink)}
+.road h3{font-family:var(--display);font-size:21px;margin:0 0 10px}
+.road p{font-size:15px;line-height:1.55;margin:0 0 9px}
+.road p:last-child{margin-bottom:0}
+.lbl{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--tape);border:1.5px solid var(--ink);padding:1px 6px;margin-right:7px;white-space:nowrap}
+/* Stage D — the lit-up agreement frame */
+section.litframe{margin:38px 0 0;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:24px;background:linear-gradient(160deg,#f8d95c,#f2c230 60%,#eebd27)}
+section.litframe h2{font-family:var(--display);font-size:27px;margin:0 0 8px}
+section.litframe .intro{font-size:15.5px;line-height:1.55;margin:0 0 16px}
+.part{display:flex;gap:12px;align-items:flex-start;background:rgba(255,253,247,.88);border:2px solid var(--ink);padding:12px 14px;margin:0 0 12px;cursor:pointer}
+.part input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;accent-color:var(--ink);cursor:pointer}
+.part span{font-size:15.5px;line-height:1.55}
+.plainq{margin:18px 0 0;background:var(--ink);color:var(--paper);padding:20px}
+.plainq .q{font-family:var(--display);font-size:clamp(23px,4.8vw,31px);line-height:1.15;margin:0 0 14px}
+.plainq label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:16px;line-height:1.5}
+.plainq input{width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:var(--tape);cursor:pointer}
+section.litframe .ratesline{font-size:15px;margin:16px 0 0;line-height:1.55}
+section.litframe .wakenote{font-family:var(--mono);font-size:12.5px;margin:10px 0 0;opacity:.85}
+.btn.is-off{opacity:.45;pointer-events:none}
 footer{margin:34px 0 0;font-family:var(--mono);font-size:13px;text-align:center;opacity:.75}
 ::selection{background:var(--tape)}
 </style>
@@ -72,23 +94,92 @@ footer{margin:34px 0 0;font-family:var(--mono);font-size:13px;text-align:center;
     </ol>
   </section>
 
+
+  <!-- Stage C — Bring your name (record point 45) -->
+  <section class="box" id="bring-your-name">
+    <h2>Already have a website name? Bring your name.</h2>
+    <p><strong>The name is the address; the website is the house.</strong> Moving the name never moves the site &mdash; and a site built in another builder cannot be carried into our tool. So <strong>we rebuild your site in our tool</strong>, with your words, your photos, your logo and your colors: a close look, honestly not pixel-identical. Your old site stays live until you approve the new one, and <strong>the name switches over last &mdash; so there is never a gap.</strong> The address itself never changes.</p>
+    <p>There are two roads. The only difference is where your name lives:</p>
+    <div class="roads">
+      <div class="road">
+        <h3>Road 1 &mdash; Transfer</h3>
+        <p><span class="lbl">What it is</span>Your name moves to our registrar, under our watch &mdash; it stays your property.</p>
+        <p><span class="lbl">The good</span>One home for everything. We watch the renewal and remind you by email 30 days and 7 days ahead. A transfer usually adds a year.</p>
+        <p><span class="lbl">The catch</span>It takes about 5&ndash;7 days. A name less than 60 days old cannot transfer yet. You unlock the name and approve the move.</p>
+        <p><span class="lbl">The cost</span>The same one line as your setup &mdash; <strong>Hosting and set up &mdash; $399</strong>. The name&rsquo;s own yearly charge (about $20/year) stays yours.</p>
+      </div>
+      <div class="road">
+        <h3>Road 2 &mdash; Pointing</h3>
+        <p><span class="lbl">What it is</span>Your name stays registered at your host and only points at your site with us.</p>
+        <p><span class="lbl">The good</span>Same-day. Nothing moves. Works for brand-new names.</p>
+        <p><span class="lbl">The catch</span><strong>The name&rsquo;s payment is your charge &mdash; if it expires, we can&rsquo;t do anything.</strong> We watch the date and remind you, but the payment is yours.</p>
+        <p><span class="lbl">The cost</span>The same setup line for this door &mdash; <strong>Hosting and set up &mdash; $399</strong>. We charge nothing for the name itself on this road.</p>
+      </div>
+    </div>
+    <p><strong>Editing &mdash; the same on both roads:</strong> you edit your site yourself in the tool &mdash; free, any time. If you want our hands instead, image fitting on the main page is a paid service &mdash; <a href="website-rates.html">Check for rates</a>.</p>
+    <p style="margin-top:16px"><strong>A small agreement for name-movers:</strong></p>
+    <ul>
+      <li>The name is yours, never ours.</li>
+      <li>If your name carries your email, tell us before the switch &mdash; we check and carry its settings over.</li>
+      <li><strong>Road 1:</strong> leaving is guaranteed &mdash; unlock + transfer code, the steps in writing.</li>
+      <li><strong>Road 2:</strong> if the name expires or is lost, the site going offline is not on us. Tell us about changes in your host account.</li>
+    </ul>
+  </section>
+
   <section class="box">
     <h2>The agreement, in plain words</h2>
     <p><strong>Your name is yours.</strong> The website name (the domain) belongs to you, not to us. We protect it: we watch its yearly renewal, we remind you by email 30 days and 7 days before it renews, and the name's yearly cost (about $20) runs on your account, so it is always in your name.</p>
     <p><strong>The system is ours.</strong> The website runs on our system, and the only advertising on your site is our own small ad bar &mdash; never a competitor's.</p>
     <p><strong>Every year just rolls.</strong> A yearly renewal fee applies, with notice before it charges. Nothing to redo &mdash; no new sign-up, no refilling. Your site simply continues.</p>
-    <p><strong>Edits:</strong> editing your own words and photos is free, always. Switching to a newer look costs $5. If you ask us to make edits for you, that is $60 minimum, covering up to 4 edits.</p>
+    <p><strong>Edits:</strong> editing your own words and photos is free, always. Switching to a newer look costs $5. If you want our hands instead, image fitting on the main page is paid work, priced per piece — <a href="website-rates.html">Check for rates</a>.</p>
     <p><strong>If you ever leave:</strong> we send you the steps to move your name with you (unlock it and take the transfer code &mdash; about 5&ndash;7 days), and your words and photos are yours to download. The layout itself stays with our system.</p>
+  </section>
+
+
+  <!-- Stage D — the lit-up agreement frame (record points 52-54) -->
+  <section class="litframe" id="agreement-frame">
+    <h2>Before you sign up &mdash; the parts that matter</h2>
+    <p class="intro">These are lit up on purpose, before anyone pays &mdash; so you know exactly what you are getting into. Check each part as you read it.</p>
+    <label class="part"><input type="checkbox" class="agree-check"><span><strong>Your price:</strong> Hosting and set up &mdash; <strong>$399</strong>, one line, never itemized. The website service is $19/month. Your name&rsquo;s own yearly charge (about $20/year) is yours, on your own card &mdash; the setup never pays for your name.</span></label>
+    <label class="part"><input type="checkbox" class="agree-check"><span><strong>Two payments, offered as help:</strong> Payment 1 at sign-up &mdash; <strong>$300</strong>. Payment 2, 30 days after sign-up &mdash; <strong>$156</strong> (the rest of the setup, $99, plus the first 3 months of service paid ahead, $57). One fixed price split as a courtesy &mdash; not a loan, not a lock-in. For anyone who cannot pay the whole amount at once.</span></label>
+    <label class="part"><input type="checkbox" class="agree-check"><span><strong>The 15-day window:</strong> cancel within 15 days of sign-up and it&rsquo;s a clean break &mdash; Payment 1 is <strong>not refunded</strong> (setup work starts the day you sign up; that payment pays for the work), and <strong>Payment 2 is cancelled whole</strong> &mdash; you owe nothing more.</span></label>
+    <label class="part"><input type="checkbox" class="agree-check"><span><strong>After the 15 days:</strong> Payment 2 stands in full. While a setup balance is unpaid, the website stays locked (offline); settle it any time and the site reopens.</span></label>
+    <label class="part"><input type="checkbox" class="agree-check"><span><strong>The monthly service:</strong> never locked in &mdash; cancel online any time; it runs to the end of the month already paid.</span></label>
+    <label class="part"><input type="checkbox" class="agree-check"><span><strong>Your name is yours:</strong> on both roads, with renewal reminders by email 30 and 7 days ahead.</span></label>
+    <label class="part"><input type="checkbox" class="agree-check"><span><strong>Your copy + the 24-hour door switch:</strong> the moment you agree, we email you a copy of what you agreed to. Picked the wrong door by mistake? You have <strong>24 hours to switch doors</strong> &mdash; payments move to the other door&rsquo;s schedule, money already paid is never lost, and the 15 days run from your one sign-up (a switch starts no new window).</span></label>
+    <div class="plainq">
+      <p class="q">You are choosing: WE build it for you</p>
+      <label><input type="checkbox" class="agree-check" id="doorConfirm"><span>Yes &mdash; you build it for me.</span></label>
+    </div>
+    <p class="ratesline"><strong>If we edit for you:</strong> image fitting on the main page is paid work &mdash; <a href="website-rates.html">Check for rates</a>.</p>
+    <p class="wakenote">When every part above is checked, the Subscribe button below wakes up.</p>
   </section>
 
   <div class="blackbox">
     <h2>Start door 2</h2>
     <p>Hosting and set up &mdash; $399, with 3 months upfront. Then $19/month, cancel anytime.</p>
-    <a class="btn" href="#">Subscribe &mdash; Build it for me</a>
+    <a class="btn is-off" id="subscribeBtn" href="#" aria-disabled="true">Subscribe &mdash; Build it for me</a>
     <p class="note">Secure checkout by Stripe.</p>
   </div>
 
   <footer>Best Website Tool &middot; Part of BestQuoteTool<br><a href="account.html">Account</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a></footer>
 </div>
+
+<script>
+// Stage D gating: the Subscribe button wakes only when every part of the
+// lit-up frame — and the plain-question confirm — is checked.
+(function(){
+  var boxes=[].slice.call(document.querySelectorAll('.agree-check'));
+  var btn=document.getElementById('subscribeBtn');
+  if(!boxes.length||!btn)return;
+  function sync(){
+    var all=boxes.every(function(b){return b.checked;});
+    btn.classList.toggle('is-off',!all);
+    if(all){btn.removeAttribute('aria-disabled');}else{btn.setAttribute('aria-disabled','true');}
+  }
+  boxes.forEach(function(b){b.addEventListener('change',sync);});
+  sync();
+})();
+</script>
 </body>
 </html>
