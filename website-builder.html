@@ -255,6 +255,8 @@ function renderEditor(){
     +'</div>'
     +'<label>Title</label><input type="text" data-pk="title" value="'+esc(p.title)+'" autocomplete="off">'
     +'<label>The story of this job</label><textarea data-pk="desc" rows="3">'+esc(p.desc)+'</textarea>'
+    +'<p class="fh" style="margin:6px 0 0"><span class="dcount">'+p.desc.length+' characters</span></p>'
+    +'<p class="fh" style="margin:2px 0 0">Cards show about 100 characters, the big card about 200, the story about 80 \u2014 your full text always appears on the project\u2019s own page.</p>'
     +'<label>Link</label><input type="text" data-pk="link" value="'+esc(p.link)+'" autocomplete="off">'
     +'<p class="fh" style="margin:8px 0 0">Optional — link this project to its Facebook or Instagram post.</p>'
     +'<label>Before photos (up to 2)</label><div class="slots">'+photoSlots('before',p.before,2)+'</div>'
@@ -265,15 +267,28 @@ function renderEditor(){
   document.getElementById('addProj').style.display=S.projects.length>=9?'none':'';
 }
 function render(){syncChrome();renderEditor();}
-function pickPhoto(file,done){
+function pickPhoto(file,done,crop43){
   if(!file)return;
   var r=new FileReader();
   r.onload=function(){
     var img=new Image();
     img.onload=function(){
-      var max=1100,sc=Math.min(1,max/img.width);
-      var c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
-      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      var c=document.createElement('canvas'),ctx=c.getContext('2d');
+      if(crop43){
+        /* Stage A3 image standard: project photos are shaped to 4:3 —
+           center-cropped, then capped at 1200x900. The top (hero) photo
+           does not come through here; it keeps the wide path below. */
+        var sw=img.width,sh=img.height,sx=0,sy=0;
+        if(sw/sh>4/3){sx=(sw-sh*4/3)/2;sw=sh*4/3;}
+        else if(sw/sh<4/3){sy=(sh-sw*3/4)/2;sh=sw*3/4;}
+        var sc=Math.min(1,1200/sw,900/sh);
+        c.width=Math.round(sw*sc);c.height=Math.round(sh*sc);
+        ctx.drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height);
+      }else{
+        var max=1100,sc2=Math.min(1,max/img.width);
+        c.width=Math.round(img.width*sc2);c.height=Math.round(img.height*sc2);
+        ctx.drawImage(img,0,0,c.width,c.height);
+      }
       done(c.toDataURL('image/jpeg',0.82));
     };
     img.src=r.result;
@@ -293,7 +308,9 @@ var projList=document.getElementById('projList');
 projList.addEventListener('input',function(e){
   var t=e.target;if(!t.dataset||!t.dataset.pk)return;
   var pj=t.closest('.proj');if(!pj)return;
-  S.projects[+pj.dataset.i][t.dataset.pk]=t.value;save();syncChrome();
+  S.projects[+pj.dataset.i][t.dataset.pk]=t.value;
+  if(t.dataset.pk==='desc'){var ct=pj.querySelector('.dcount');if(ct)ct.textContent=t.value.length+' characters';}
+  save();syncChrome();
 });
 projList.addEventListener('change',function(e){
   var t=e.target;if(t.type!=='file')return;
@@ -302,7 +319,7 @@ projList.addEventListener('change',function(e){
   pickPhoto(t.files[0],function(url){
     if(t.dataset.add)S.projects[i][kind].push(url);else S.projects[i][kind][+t.dataset.j]=url;
     save();renderEditor();syncChrome();
-  });
+  },true);
 });
 projList.addEventListener('click',function(e){
   var rm=e.target.closest('[data-rm]');

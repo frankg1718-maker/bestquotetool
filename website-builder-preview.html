@@ -77,14 +77,18 @@ body{font-family:var(--body);background:#e9e2d0;color:var(--ink)}
 /* Layout 1 — Squares */
 .site .pl-squares{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 /* Layout 2 — Big + Small (Stage A2): one big project on top,
-   three small projects in a row at the bottom */
+   three small projects in a row at the bottom. Stage A3: the big card's
+   picture joins the 4:3 standard, and its description band grows past
+   the standard two lines so its double budget (~200 characters) shows. */
 .site .bs-big{display:flex}
 .site .bs-big>.pcard{flex:1}
-.site .bs-big .ppic{aspect-ratio:16/10}
+.site .bs-big .pband-b{height:auto;min-height:54px}
+.site .bs-big .pband-b span{-webkit-line-clamp:5}
 .site .pl-bs{display:flex;flex-direction:column;gap:10px}
 .site .pl-bs .bs-smalls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 /* Layout 3 — Picture + Story (Stage A2): the first project is the hero —
-   big picture on the left, its full story on the right — then two framed
+   big picture on the left, its story on the right (trimmed to the story
+   budget in Stage A3 so it never outgrows the picture) — then two framed
    cards in a row below */
 .site .pl-story .storyhero{display:flex;gap:14px;align-items:flex-start;margin:0 0 12px}
 .site .pl-story .sh-card{flex:0 0 46%;height:auto}
@@ -96,7 +100,8 @@ body{font-family:var(--body);background:#e9e2d0;color:var(--ink)}
 .site .morewrap{text-align:center;padding:16px 0 4px}
 .site .morebtn{display:inline-block;font-family:var(--display);font-weight:700;font-size:15.5px;padding:10px 24px;border-radius:6px;text-decoration:none;background:#20365c;color:#fff;border:2px solid #20365c}
 .site .viewback{display:inline-block;margin:0 0 14px;font-family:var(--display);font-weight:700;font-size:14.5px;color:var(--ink);background:var(--tape);border:2px solid var(--ink);padding:7px 14px;text-decoration:none}
-.site .ppic.bigpic{aspect-ratio:16/10}
+/* Stage A3: the project page's big picture is 4:3 like every project
+   photo — the .bigpic class no longer changes the ratio. */
 .site .projdesc{font-size:16px;line-height:1.6;max-width:560px;margin:14px auto 0;text-align:center}
 .site .projdesc a{font-weight:600}
 /* Projects in the three looks */
@@ -198,11 +203,26 @@ function picHTML(p,big,nav){
   return '<div class="ppic'+(big?' bigpic':'')+'" data-idx="0" data-kinds="'+esc(ph.map(function(x){return x.k;}).join(','))+'"'
   +(nav?' data-nav="'+esc(nav)+'"':'')+'>'+inner+'</div>';
 }
-function cardHTML(p,i){
+/* Stage A3 text budgets (record points 71–72): display-side trims only.
+   The stored description is never shortened — each surface trims what it
+   SHOWS, with an ellipsis, and the project's own page shows it whole. */
+var DESC_CARD=100,DESC_BIG=200,DESC_STORY=80;
+/* The story budget started at ~220 and was trimmed until the text block
+   fit the 4:3 picture beside it at 400px (Stage A3 screenshot check):
+   the hero picture renders ~154x116px there — about four lines of story
+   text — so 80 is where it lands. */
+function trimDesc(t,max){
+  t=String(t==null?'':t);
+  if(t.length<=max)return t;
+  var cut=t.slice(0,max),sp=cut.lastIndexOf(' ');
+  if(sp>max-25)cut=cut.slice(0,sp);
+  return cut.replace(/\s+$/,'')+'\u2026';
+}
+function cardHTML(p,i,big){
   var link=LINKBASE+'#project-'+i;
   return '<div class="pcard"><a class="pband pband-t" href="'+link+'">'+esc(p.title)+'</a>'
   +picHTML(p,false,PICNAV?link:'')
-  +'<a class="pband pband-b" href="'+link+'"><span>'+esc(p.desc)+'</span></a></div>';
+  +'<a class="pband pband-b" href="'+link+'"><span>'+esc(trimDesc(p.desc,big?DESC_BIG:DESC_CARD))+'</span></a></div>';
 }
 function projectsHTML(s,list,off,home){
   if(!list.length)return '';
@@ -210,16 +230,18 @@ function projectsHTML(s,list,off,home){
     return '<div class="pl-squares">'+list.map(function(p,j){return cardHTML(p,off+j);}).join('')+'</div>';
   }
   if(s.playout==='bigsmall'){
-    var h='<div class="pl-bs"><div class="bs-big">'+cardHTML(list[0],off)+'</div>';
+    var h='<div class="pl-bs"><div class="bs-big">'+cardHTML(list[0],off,true)+'</div>';
     var smalls=list.slice(1,4);
     if(smalls.length)h+='<div class="bs-smalls">'+smalls.map(function(p,j){return cardHTML(p,off+1+j);}).join('')+'</div>';
     return h+'</div>';
   }
-  /* Picture + Story: project 1 is the hero — picture left, full story right */
+  /* Picture + Story: project 1 is the hero — picture left, story right,
+     trimmed to its budget so the text never stands taller than the
+     picture (Stage A3); the whole text lives on the project's page. */
   var p0=list[0],link=LINKBASE+'#project-'+off;
   var hero='<div class="storyhero"><div class="pcard sh-card"><a class="pband pband-t" href="'+link+'">'+esc(p0.title)+'</a>'
     +picHTML(p0,false,PICNAV?link:'')+'</div>'
-    +'<div class="pstory"><p>'+esc(p0.desc)+'</p>'
+    +'<div class="pstory"><p>'+esc(trimDesc(p0.desc,DESC_STORY))+'</p>'
     +(p0.link?'<a href="'+esc(p0.link)+'" target="_blank" rel="noopener">More about this project &#8250;</a>':'')+'</div></div>';
   var rest=list.slice(1,3),h='<div class="pl-story">'+hero;
   if(rest.length)h+='<div class="storyrow">'+rest.map(function(p,j){return cardHTML(p,off+1+j);}).join('')+'</div>';
