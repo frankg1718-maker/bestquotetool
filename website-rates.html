@@ -49,6 +49,64 @@ h1{font-family:var(--display);font-size:clamp(40px,7vw,68px);line-height:.98;mar
 .rate-row:last-child{border-bottom:none}
 .rate-row strong{font-family:var(--mono);font-size:17px;white-space:nowrap}
 .under{font-size:16px;line-height:1.5;max-width:640px;margin:20px 0 0}
+.agree{margin:24px 0 0;background:var(--card);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:18px;max-width:660px}
+.agree h2{font-family:var(--display);font-size:24px;margin:0 0 10px}
+.agree ul{margin:0 0 14px;padding-left:20px;font-size:16px;line-height:1.5}
+.agree li{margin:0 0 7px}
+.agreebox{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;margin:0 0 14px;cursor:pointer}
+.agreebox input{width:24px;height:24px;accent-color:var(--ink);flex:none}
+.paybtn{cursor:pointer}
+.paybtn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.paybtn:disabled:hover{transform:none;box-shadow:none}
+.paybtn:disabled:active{transform:none;box-shadow:none}
+.paynote{font-size:12.5px;font-family:var(--mono);margin:12px 0 0;opacity:.8;line-height:1.5}
+[hidden]{display:none !important}
+.jobcode{margin:0 0 14px;padding:12px 14px;background:var(--paper);border:2px dashed var(--ink)}
+.jobcode-code{display:block;font-family:var(--mono);font-weight:500;font-size:34px;letter-spacing:.14em;margin:0 0 4px}
+.jobcode-line{margin:0;font-size:14.5px;line-height:1.45}
+.codefield{display:block;font-family:var(--mono);font-size:13px;margin:0 0 14px}
+.codefield input{display:block;margin-top:6px;font-family:var(--mono);font-size:17px;letter-spacing:.14em;color:var(--ink);background:var(--card);border:2px solid var(--ink);padding:9px 12px;width:210px}
+.upload{margin:24px 0 0;background:var(--card);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:18px;max-width:660px}
+.upload h2{font-family:var(--display);font-size:24px;margin:0 0 8px}
+.upload .lead{font-size:16px;line-height:1.5;margin:0 0 16px}
+.slot{border:2px dashed rgba(29,26,20,.55);background:var(--paper);padding:12px 14px;margin:0 0 14px}
+.slot .slot-label{font-family:var(--display);font-weight:700;font-size:16px;margin:0 0 8px}
+.slot .slot-note{font-size:13.5px;font-family:var(--mono);margin:8px 0 0;opacity:.8}
+.slot .stripe{height:34px;border:2px solid rgba(29,26,20,.35);background:repeating-linear-gradient(45deg,rgba(29,26,20,.05) 0 8px,transparent 8px 16px);margin:0 0 10px}
+.addbtn{position:relative;display:inline-block;font-family:var(--display);font-weight:700;font-size:15px;color:var(--ink);background:var(--tape);border:2px solid var(--ink);padding:8px 14px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.addbtn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.addbtn input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.slot .descfield{display:block;font-family:var(--mono);font-size:13px;margin:0 0 10px}
+.slot .descfield input{display:block;margin-top:6px;font-family:var(--body);font-size:15px;color:var(--ink);background:var(--card);border:2px solid var(--ink);padding:9px 12px;width:100%}
+.filelist{margin:10px 0 0;padding-left:18px;font-family:var(--mono);font-size:13px;line-height:1.6}
+.filelist:empty{display:none}
+.addprojbtn{display:inline-block;font-family:var(--display);font-weight:700;font-size:15px;color:var(--ink);background:transparent;border:2px solid var(--ink);padding:9px 16px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.addprojbtn:hover{background:rgba(242,194,48,.25)}
+.addprojbtn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.addprojbtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.addproj-note{font-size:13.5px;font-family:var(--mono);margin:8px 0 14px;opacity:.8;line-height:1.5}
+.upload .testnote{font-size:12.5px;font-family:var(--mono);margin:14px 0 0;opacity:.8;line-height:1.5}
+.submitbtn{cursor:pointer}
+.submitbtn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.submitbtn:disabled:hover{transform:none;box-shadow:none}
+.submitbtn:disabled:active{transform:none;box-shadow:none}
+.submithint{font-size:12.5px;font-family:var(--mono);margin:10px 0 0;opacity:.8;line-height:1.5}
+.sumcode{margin:0 0 14px;padding:12px 14px;background:var(--paper);border:2px dashed var(--ink)}
+.sumservice{font-size:16px;line-height:1.5;margin:0 0 6px}
+.sumrow{padding:12px 0;border-bottom:1px solid var(--line)}
+.sumrow:last-of-type{border-bottom:none}
+.sumrow .slot-label{font-family:var(--display);font-weight:700;font-size:16px;margin:0 0 6px}
+.sumfiles{margin:0;padding-left:18px;font-family:var(--mono);font-size:13px;line-height:1.6}
+.sumempty{margin:0;font-family:var(--mono);font-size:13px;opacity:.65}
+.sumtotal{font-family:var(--mono);font-size:16px;margin:14px 0 0}
+.sumdesc{margin:0 0 6px;font-size:14.5px;line-height:1.45}
+.sumbreak{margin:16px 0 0;padding:12px 0 0;border-top:2px solid var(--ink)}
+.sumrate{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-family:var(--mono);font-size:15px;margin:0;padding:4px 0}
+.sumrate strong{white-space:nowrap}
+.sumgrand{font-family:var(--mono);font-size:16px;font-weight:500;margin:10px 0 0}
+.sumbalance{font-family:var(--mono);font-size:15px;margin:8px 0 0;line-height:1.5}
+.sumclose{font-size:16px;line-height:1.5;margin:12px 0 0}
+.contactrow{margin:30px 0 0}
 .backrow{margin:30px 0 0}
 footer{margin:34px 0 0;font-family:var(--mono);font-size:13px;text-align:center;opacity:.75}
 </style>
@@ -62,17 +120,273 @@ footer{margin:34px 0 0;font-family:var(--mono);font-size:13px;text-align:center;
   </header>
 
   <div class="rates">
-    <p class="rate-row"><span>One project fitted (up to 8 photos)</span><strong>$60</strong></p>
+    <p class="rate-row"><span>One project fitted (up to 8 photos)</span><strong>$75</strong></p>
     <p class="rate-row"><span>Each extra project</span><strong>$40</strong></p>
     <p class="rate-row"><span>Top banner</span><strong>$75</strong></p>
-    <p class="rate-row"><span>Four projects + banner</span><strong>$255</strong></p>
+    <p class="rate-row"><span>Four projects + banner</span><strong>$270</strong></p>
   </div>
-  <p class="under">$60 minimum for our hands-on work on the main page &mdash; fitting your photos and your top banner.</p>
+  <p class="under">$75 minimum for our hands-on work on the main page &mdash; fitting your photos and your top banner.</p>
   <p class="under">Work beyond the main page is charged separately.</p>
+
+  <div class="agree">
+    <h2>Before we start &mdash; the agreement</h2>
+    <ul>
+      <li><strong>What we do:</strong> you send us the photos you want fitted. We adjust each one so it sits right in its frame, and we upload it into your website builder for you.</li>
+      <li><strong>What it costs:</strong> the rates in the table above &mdash; $75 minimum for our hands-on work. Payment comes before we start: we begin the fitting work once the job is paid.</li>
+      <li><strong>Your photos stay yours:</strong> after we upload them, you can change or replace any photo yourself, any time &mdash; nothing is locked in.</li>
+      <li><strong>What it covers:</strong> this help covers image edits on the main page only &mdash; the top banner and the 4 projects shown there. Words and text are not part of it &mdash; you change those yourself in the builder, free.</li>
+    </ul>
+    <label class="agreebox"><input type="checkbox" id="agreeBox"> I agree to these terms.</label>
+    <div class="jobcode" id="jobCodeBlock" hidden>
+      <span class="jobcode-code" id="jobCodeText"></span>
+      <p class="jobcode-line">Your job code &mdash; use it when you pay, so your payment lands on your job.</p>
+    </div>
+    <label class="codefield" id="codeFieldWrap" hidden>Job code
+      <input type="text" id="codeField" readonly value="">
+    </label>
+    <button type="button" class="btn paybtn" id="payBtn" disabled>Pay &mdash; $75</button>
+    <p class="paynote" id="payNote">Test stage: payments open when accounts launch. Nothing is charged here &mdash; this button shows where paying will happen.</p>
+  </div>
+
+  <div class="upload" id="uploadSection" hidden>
+   <div id="uploadWork">
+    <h2>Send us your photos &mdash; in your page&rsquo;s order</h2>
+    <p class="lead">Upload your real-size photos &mdash; we fit them for you, in this order.</p>
+
+    <div class="slot banner">
+      <p class="slot-label">Top banner</p>
+      <div class="stripe"></div>
+      <label class="addbtn"><input type="file" accept="image/*" id="bannerInput">Add the banner photo</label>
+      <ul class="filelist" id="bannerList"></ul>
+    </div>
+
+    <div class="slot">
+      <p class="slot-label">Project 1</p>
+      <label class="addbtn"><input type="file" accept="image/*" multiple id="proj1Input">Add photos</label>
+      <p class="slot-note">Up to 8 photos &mdash; 2 before, 6 after, in order.</p>
+      <ul class="filelist" id="proj1List"></ul>
+    </div>
+
+    <div class="slot">
+      <p class="slot-label">Project 2</p>
+      <label class="addbtn"><input type="file" accept="image/*" multiple id="proj2Input">Add photos</label>
+      <p class="slot-note">Up to 8 photos &mdash; 2 before, 6 after, in order.</p>
+      <ul class="filelist" id="proj2List"></ul>
+    </div>
+
+    <div class="slot">
+      <p class="slot-label">Project 3</p>
+      <label class="addbtn"><input type="file" accept="image/*" multiple id="proj3Input">Add photos</label>
+      <p class="slot-note">Up to 8 photos &mdash; 2 before, 6 after, in order.</p>
+      <ul class="filelist" id="proj3List"></ul>
+    </div>
+
+    <div class="slot">
+      <p class="slot-label">Project 4</p>
+      <label class="addbtn"><input type="file" accept="image/*" multiple id="proj4Input">Add photos</label>
+      <p class="slot-note">Up to 8 photos &mdash; 2 before, 6 after, in order.</p>
+      <ul class="filelist" id="proj4List"></ul>
+    </div>
+
+    <div id="extraSlots"></div>
+
+    <button type="button" class="addprojbtn" id="addProjBtn">Add another project</button>
+    <p class="addproj-note">Only for projects in your extra space &mdash; the More Projects pages.</p>
+
+    <button type="button" class="btn submitbtn" id="submitBtn" disabled>Submit my photos</button>
+    <p class="submithint" id="submitHint">Add at least one photo to submit.</p>
+
+    <p class="testnote">Test stage: in this test, your photos stay in your browser &mdash; nothing is sent. At launch, they send to us under your job code, and we fit them in this order.</p>
+   </div>
+
+   <div id="summaryPanel" hidden>
+    <h2>Submitted &mdash; we have your job</h2>
+    <div class="sumcode">
+      <span class="jobcode-code" id="sumCode"></span>
+      <p class="jobcode-line">Your job code</p>
+    </div>
+    <p class="sumservice">Image fitting &mdash; main page only (top banner + the 4 projects shown there).</p>
+    <div id="sumSlots"></div>
+    <p class="sumtotal" id="sumTotal"></p>
+    <div class="sumbreak" id="sumBreakdown"></div>
+    <p class="sumbalance" id="sumBalance"></p>
+    <p class="sumclose">We fit them in this order. This summary is your receipt.</p>
+    <p class="testnote">Test stage: in this test, nothing actually leaves your browser and nothing is charged &mdash; the prices are the rates math for this job. At launch, this summary is what sends to us under your job code, and a copy arrives by email.</p>
+   </div>
+  </div>
+
+  <p class="under">Rather write to us first?</p>
+  <p class="contactrow"><a class="btn" href="mailto:support@bestquotetool.com?subject=Image%20fitting%20help%20%E2%80%94%20my%20website">Contact us</a></p>
 
   <p class="backrow"><a class="btn" href="website.html">Back</a></p>
 
   <footer>Best Website Tool &middot; Part of BestQuoteTool &middot; Your name is yours &mdash; we protect it. The system is ours.<br><a href="account.html">Account</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a></footer>
 </div>
+<script>
+/* Rates page flow: checking I-agree issues a job code and turns the Pay
+   button on; unchecking hides the code and turns Pay off again. Paying
+   (test stage — charges nothing) opens the skeleton upload section.
+   Submitting the photos swaps the upload area for the confirmed summary
+   under the same job code — the customer's receipt.
+   The code binds the payment to the job: 6 characters, letters + digits,
+   no confusing ones (no 0/O, no 1/I). */
+var agreeBox=document.getElementById('agreeBox'),payBtn=document.getElementById('payBtn'),payNote=document.getElementById('payNote');
+var jobCodeBlock=document.getElementById('jobCodeBlock'),jobCodeText=document.getElementById('jobCodeText'),
+    codeFieldWrap=document.getElementById('codeFieldWrap'),codeField=document.getElementById('codeField'),
+    uploadSection=document.getElementById('uploadSection'),jobCode='';
+function makeJobCode(){
+  var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',out='';
+  for(var i=0;i<6;i++){out+=chars.charAt(Math.floor(Math.random()*chars.length));}
+  return out;
+}
+agreeBox.addEventListener('change',function(){
+  payBtn.disabled=!agreeBox.checked;
+  if(agreeBox.checked){
+    if(!jobCode){jobCode=makeJobCode();}
+    jobCodeText.textContent=jobCode;
+    codeField.value=jobCode;
+    jobCodeBlock.hidden=false;
+    codeFieldWrap.hidden=false;
+  }else{
+    jobCodeBlock.hidden=true;
+    codeFieldWrap.hidden=true;
+  }
+});
+payBtn.addEventListener('click',function(){
+  payNote.textContent='Test stage: payments open when accounts launch, so nothing was charged. At launch, paying here starts your fitting work.';
+  uploadSection.hidden=false;
+  uploadSection.scrollIntoView({behavior:'smooth',block:'start'});
+});
+/* Slot state: the chosen file names per slot, in order. The Submit
+   button wakes as soon as any slot holds a photo; submitting swaps
+   the upload working area for the confirmed summary (point 80). */
+var slotNames={banner:[],proj1:[],proj2:[],proj3:[],proj4:[]};
+var extraProjects=[];
+var submitBtn=document.getElementById('submitBtn'),submitHint=document.getElementById('submitHint'),
+    uploadWork=document.getElementById('uploadWork'),summaryPanel=document.getElementById('summaryPanel');
+function totalPhotos(){
+  var n=slotNames.banner.length+slotNames.proj1.length+slotNames.proj2.length+slotNames.proj3.length+slotNames.proj4.length;
+  for(var e=0;e<extraProjects.length;e++){n+=extraProjects[e].names.length;}
+  return n;
+}
+function refreshSubmit(){
+  var n=totalPhotos();
+  submitBtn.disabled=(n===0);
+  submitHint.textContent=(n===0)?'Add at least one photo to submit.':(n===1?'1 photo ready to submit.':n+' photos ready to submit.');
+}
+function wireSlot(inputId,listId,key){
+  var input=document.getElementById(inputId),list=document.getElementById(listId);
+  input.addEventListener('change',function(){
+    list.innerHTML='';slotNames[key]=[];
+    for(var i=0;i<input.files.length;i++){
+      var li=document.createElement('li');
+      li.textContent=input.files[i].name;
+      list.appendChild(li);
+      slotNames[key].push(input.files[i].name);
+    }
+    refreshSubmit();
+  });
+}
+wireSlot('bannerInput','bannerList','banner');
+wireSlot('proj1Input','proj1List','proj1');
+wireSlot('proj2Input','proj2List','proj2');
+wireSlot('proj3Input','proj3List','proj3');
+wireSlot('proj4Input','proj4List','proj4');
+/* Extra-space projects (point 81): each click on "Add another project"
+   adds one slot after the built-in projects — a description field plus
+   the same photo control — for jobs that live in the customer's extra
+   space (the More Projects pages). They count and price exactly like
+   the built-in project slots. */
+function wireExtraSlot(input,list,state){
+  input.addEventListener('change',function(){
+    list.innerHTML='';state.names=[];
+    for(var i=0;i<input.files.length;i++){
+      var li=document.createElement('li');
+      li.textContent=input.files[i].name;
+      list.appendChild(li);
+      state.names.push(input.files[i].name);
+    }
+    refreshSubmit();
+  });
+}
+var addProjBtn=document.getElementById('addProjBtn'),extraSlotsWrap=document.getElementById('extraSlots');
+addProjBtn.addEventListener('click',function(){
+  var state={names:[],descInput:null};
+  var slot=document.createElement('div');slot.className='slot';
+  var lab=document.createElement('p');lab.className='slot-label';lab.textContent='Extra project '+(extraProjects.length+1);slot.appendChild(lab);
+  var dl=document.createElement('label');dl.className='descfield';
+  dl.appendChild(document.createTextNode('Describe this project — its name, or where it sits on your site'));
+  var di=document.createElement('input');di.type='text';di.placeholder='e.g. Kitchen remodel — More Projects page';
+  dl.appendChild(di);slot.appendChild(dl);
+  state.descInput=di;
+  var add=document.createElement('label');add.className='addbtn';
+  var fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.multiple=true;
+  add.appendChild(fi);add.appendChild(document.createTextNode('Add photos'));slot.appendChild(add);
+  var note=document.createElement('p');note.className='slot-note';note.textContent='Up to 8 photos — 2 before, 6 after, in order.';slot.appendChild(note);
+  var ul=document.createElement('ul');ul.className='filelist';slot.appendChild(ul);
+  extraSlotsWrap.appendChild(slot);
+  extraProjects.push(state);
+  wireExtraSlot(fi,ul,state);
+});
+submitBtn.addEventListener('click',function(){
+  document.getElementById('sumCode').textContent=jobCode;
+  var slots=[['Top banner',slotNames.banner,null],['Project 1',slotNames.proj1,null],['Project 2',slotNames.proj2,null],['Project 3',slotNames.proj3,null],['Project 4',slotNames.proj4,null]];
+  for(var e=0;e<extraProjects.length;e++){
+    var d=extraProjects[e].descInput.value.replace(/^\s+|\s+$/g,'');
+    slots.push(['Extra project '+(e+1),extraProjects[e].names,d]);
+  }
+  var wrap=document.getElementById('sumSlots');wrap.innerHTML='';
+  for(var s=0;s<slots.length;s++){
+    var row=document.createElement('div');row.className='sumrow';
+    var lab=document.createElement('p');lab.className='slot-label';lab.textContent=slots[s][0];row.appendChild(lab);
+    if(slots[s][2]!==null){
+      var dp=document.createElement('p');dp.className='sumdesc';dp.textContent=slots[s][2]?slots[s][2]:'No description';row.appendChild(dp);
+    }
+    var names=slots[s][1];
+    if(names.length){
+      var ul=document.createElement('ul');ul.className='sumfiles';
+      for(var i=0;i<names.length;i++){
+        var li=document.createElement('li');li.textContent=names[i];ul.appendChild(li);
+      }
+      row.appendChild(ul);
+    }else{
+      var em=document.createElement('p');em.className='sumempty';em.textContent='No photos';row.appendChild(em);
+    }
+    wrap.appendChild(row);
+  }
+  document.getElementById('sumTotal').textContent='Photos received: '+totalPhotos();
+  /* The summary carries the job's price (point 81), computed from what
+     was actually submitted at the locked rates: banner $75, the first
+     project with photos $60, each further project $40. A slot counts
+     only if it holds at least one photo. The $75 paid with the job
+     code comes off the total; the rest is the balance before we start. */
+  var projectsWith=0;
+  var mains=[slotNames.proj1,slotNames.proj2,slotNames.proj3,slotNames.proj4];
+  for(var m=0;m<mains.length;m++){if(mains[m].length){projectsWith++;}}
+  for(var x=0;x<extraProjects.length;x++){if(extraProjects[x].names.length){projectsWith++;}}
+  var jobTotal=0,rateLines=[];
+  if(slotNames.banner.length){jobTotal+=75;rateLines.push(['Top banner',75]);}
+  if(projectsWith>0){
+    jobTotal+=75;rateLines.push(['First project',75]);
+    var further=projectsWith-1;
+    if(further>0){jobTotal+=further*40;rateLines.push(['Extra projects: '+further+' × $40',further*40]);}
+  }
+  var bd=document.getElementById('sumBreakdown');bd.innerHTML='';
+  for(var l=0;l<rateLines.length;l++){
+    var lr=document.createElement('p');lr.className='sumrate';
+    var la=document.createElement('span');la.textContent=rateLines[l][0];
+    var lb=document.createElement('strong');lb.textContent='$'+rateLines[l][1];
+    lr.appendChild(la);lr.appendChild(lb);bd.appendChild(lr);
+  }
+  var grand=document.createElement('p');grand.className='sumgrand';grand.textContent='This job at our rates: $'+jobTotal;bd.appendChild(grand);
+  var balance=jobTotal-75;if(balance<0){balance=0;}
+  document.getElementById('sumBalance').textContent=(balance===0)
+    ?'Paid with your job code: $75 — this job is paid in full.'
+    :'Paid with your job code: $75 — Balance before we start: $'+balance;
+  uploadWork.hidden=true;
+  summaryPanel.hidden=false;
+  summaryPanel.scrollIntoView({behavior:'smooth',block:'start'});
+});
+</script>
 </body>
 </html>
