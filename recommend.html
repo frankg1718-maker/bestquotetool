@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Recommend — BestQuoteTool</title>
+<title data-i18n="rec.title">Recommend — BestQuoteTool</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Recommend page — the user's own code lives here (record point 41):
@@ -46,35 +46,36 @@ footer{margin:34px 0 0;font-family:var(--mono);font-size:13px;text-align:center;
 <div class="wrap">
   <header>
     <a class="backlink" href="website.html">&larr; Best Website Tool</a><br>
-    <span class="kicker">Recommend</span>
-    <h1>Recommend 5 friends,<br>get a month free</h1>
-    <p class="sub">Share your code with friends who could use the tool. When your 5 friends subscribe, your next month is free &mdash; on us.</p>
+    <span class="kicker" data-i18n="rec.kicker">Recommend</span>
+    <h1 data-i18n-html="rec.h1">Recommend 5 friends,<br>get a month free</h1>
+    <p class="sub" data-i18n="rec.sub">Share your code with friends who could use the tool. When your 5 friends subscribe, your next month is free &mdash; on us.</p>
   </header>
 
   <div class="codecard">
-    <h2>Your code</h2>
-    <p>Give this code to your friends. They enter it when they sign up, and the app knows it came from you.</p>
+    <h2 data-i18n="rec.code_h">Your code</h2>
+    <p data-i18n="rec.code_p">Give this code to your friends. They enter it when they sign up, and the app knows it came from you.</p>
     <span class="code">MYCODE-5FREE</span>
-    <p class="count">Friends subscribed with your code: 2 of 5</p>
-    <p class="note">Sample view &mdash; in the app, your own code is generated under your account.</p>
+    <p class="count" data-i18n="rec.code_count">Friends subscribed with your code: 2 of 5</p>
+    <p class="note" data-i18n="rec.code_note">Sample view &mdash; in the app, your own code is generated under your account.</p>
   </div>
 
   <section class="box">
-    <h2>How it works</h2>
+    <h2 data-i18n="door.how_h">How it works</h2>
     <ol>
-      <li><strong>Your code is yours alone</strong> &mdash; the app generates it under your account, and no one else has it.</li>
-      <li><strong>Share it</strong> with up to 5 friends &mdash; by text, by mouth, however you like.</li>
-      <li><strong>Your friend enters the code when they sign up.</strong> The app credits their account to you &mdash; nobody has to remember or prove anything.</li>
-      <li><strong>When your 5 friends have subscribed</strong>, your next month is free. Signing up alone does not count &mdash; the free month lands when the fifth friend subscribes.</li>
+      <li data-i18n-html="rec.how1"><strong>Your code is yours alone</strong> &mdash; the app generates it under your account, and no one else has it.</li>
+      <li data-i18n-html="rec.how2"><strong>Share it</strong> with up to 5 friends &mdash; by text, by mouth, however you like.</li>
+      <li data-i18n-html="rec.how3"><strong>Your friend enters the code when they sign up.</strong> The app credits their account to you &mdash; nobody has to remember or prove anything.</li>
+      <li data-i18n-html="rec.how4"><strong>When your 5 friends have subscribed</strong>, your next month is free. Signing up alone does not count &mdash; the free month lands when the fifth friend subscribes.</li>
     </ol>
   </section>
 
   <section class="box">
-    <h2>The rules, in plain words</h2>
-    <p>One code per account. The free month is a full month of your subscription, applied to your next month. Friends must be new accounts &mdash; the code is how the app knows you sent them, and it only counts real subscriptions.</p>
+    <h2 data-i18n="rec.rules_h">The rules, in plain words</h2>
+    <p data-i18n="rec.rules_p">One code per account. The free month is a full month of your subscription, applied to your next month. Friends must be new accounts &mdash; the code is how the app knows you sent them, and it only counts real subscriptions.</p>
   </section>
 
-  <footer>BestQuoteTool &middot; Recommend<br><a href="account.html">Account</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a></footer>
+  <footer data-i18n-html="foot.rec">BestQuoteTool &middot; Recommend<br><a href="account.html">Account</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a></footer>
 </div>
+<script src="lang.js"></script>
 </body>
 </html>

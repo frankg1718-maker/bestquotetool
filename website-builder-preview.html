@@ -157,38 +157,50 @@ body{font-family:var(--body);background:#e9e2d0;color:var(--ink)}
 </head>
 <body>
   <div class="chrome">
-    <a class="back" href="website-builder.html">&larr; Back to the builder</a>
-    <span>Your website &mdash; as your customers see it</span>
+    <a class="back" href="website-builder.html" data-i18n="pv.back">&larr; Back to the builder</a>
+    <span data-i18n="pv.chrome">Your website &mdash; as your customers see it</span>
   </div>
 
   <div class="frame"><div id="pv"></div></div>
 
-  <p class="note">Test stage &mdash; this is your finished website, saved in this browser. When accounts open, it goes public under your own website name, the one we check for you.</p>
+  <p class="note" data-i18n="pv.note">Test stage &mdash; this is your finished website, saved in this browser. When accounts open, it goes public under your own website name, the one we check for you.</p>
 
+<script src="lang.js"></script>
 <script>
 var KEY='bqt-builder-v1';
 var LINKBASE='';
 var PICNAV=true; /* on the finished site the picture itself leads to the project's page, like its bands */
 var SAMPLE_PROJECTS=[
-  {title:'Kitchen remodel',desc:'Cabinets, counters and a fresh coat — a whole kitchen brought back to life.',link:'',before:['preview-g4.jpg'],after:['preview-g1.jpg','preview-g2.jpg']},
-  {title:'Bathroom refresh',desc:'New tile, new fixtures, clean lines throughout.',link:'',before:[],after:['preview-g2.jpg']},
-  {title:'Living room repaint',desc:'Walls and trim in a warm white, finished in two days.',link:'',before:[],after:['preview-g3.jpg']},
-  {title:'Deck & exterior',desc:'Sanding, staining and exterior paint that lasts.',link:'',before:[],after:['preview-g4.jpg']},
-  {title:'Bedroom built-ins',desc:'Custom shelves and cabinets, built on site.',link:'',before:[],after:['preview-g1.jpg']},
-  {title:'Hallway & stairs',desc:'Plaster repair and a two-tone finish.',link:'',before:[],after:['preview-g3.jpg']}
+  {title:{en:'Kitchen remodel',es:'Remodelación de cocina'},desc:{en:'Cabinets, counters and a fresh coat — a whole kitchen brought back to life.',es:'Gabinetes, encimeras y una mano fresca de pintura — una cocina entera que vuelve a la vida.'},link:'',before:['preview-g4.jpg'],after:['preview-g1.jpg','preview-g2.jpg']},
+  {title:{en:'Bathroom refresh',es:'Baño renovado'},desc:{en:'New tile, new fixtures, clean lines throughout.',es:'Azulejos nuevos, accesorios nuevos, líneas limpias en todo.'},link:'',before:[],after:['preview-g2.jpg']},
+  {title:{en:'Living room repaint',es:'Sala repintada'},desc:{en:'Walls and trim in a warm white, finished in two days.',es:'Paredes y molduras en un blanco cálido, terminado en dos días.'},link:'',before:[],after:['preview-g3.jpg']},
+  {title:{en:'Deck & exterior',es:'Terraza y exterior'},desc:{en:'Sanding, staining and exterior paint that lasts.',es:'Lijado, tinte y pintura exterior que dura.'},link:'',before:[],after:['preview-g4.jpg']},
+  {title:{en:'Bedroom built-ins',es:'Muebles empotrados de dormitorio'},desc:{en:'Custom shelves and cabinets, built on site.',es:'Estantes y gabinetes a medida, construidos en el lugar.'},link:'',before:[],after:['preview-g1.jpg']},
+  {title:{en:'Hallway & stairs',es:'Pasillo y escaleras'},desc:{en:'Plaster repair and a two-tone finish.',es:'Reparación de yeso y un acabado de dos tonos.'},link:'',before:[],after:['preview-g3.jpg']}
 ];
-var SAMPLE={look:'classic',company:'Smith Painting & Carpentry',phrase:'Quality painting & carpentry for your home',phone:'(555) 123-4567',hero:'preview-hero.jpg',services:'Painting\nCarpentry\nPlaster\nFlooring',towns:'Yonkers\nMount Vernon\nNew Rochelle\nWhite Plains',projects:SAMPLE_PROJECTS,playout:'squares',bsPos:'under',bsSmall:3,bsFlip:false,storySide:'left',about:'Family-owned contractor with 15+ years experience. We specialize in painting, carpentry, and home repairs. Licensed & insured. Serving local homes with care and quality.',hours:'Mon\u2013Sat 9\u20136 \u00b7 Closed Sunday',booking:true,reviewsOn:true,reviewsRead:'https://www.google.com/maps/search/?api=1&query=Smith+Painting+%26+Carpentry',reviewsWrite:'https://www.google.com/maps/search/?api=1&query=Smith+Painting+%26+Carpentry'};
+var SAMPLE={look:'classic',company:{en:'Smith Painting & Carpentry',es:'Smith Pintura y Carpintería'},phrase:{en:'Quality painting & carpentry for your home',es:'Pintura y carpintería de calidad para su hogar'},phone:'(555) 123-4567',hero:'preview-hero.jpg',services:{en:'Painting\nCarpentry\nPlaster\nFlooring',es:'Pintura\nCarpintería\nYeso\nPisos'},towns:{en:'Yonkers\nMount Vernon\nNew Rochelle\nWhite Plains',es:'Yonkers\nMount Vernon\nNew Rochelle\nWhite Plains'},projects:SAMPLE_PROJECTS,playout:'squares',bsPos:'under',bsSmall:3,bsFlip:false,storySide:'left',about:{en:'Family-owned contractor with 15+ years experience. We specialize in painting, carpentry, and home repairs. Licensed & insured. Serving local homes with care and quality.',es:'Contratista familiar con más de 15 años de experiencia. Nos especializamos en pintura, carpintería y reparaciones del hogar. Con licencia y seguro. Servimos los hogares de la zona con cuidado y calidad.'},hours:{en:'Mon\u2013Sat 9\u20136 \u00b7 Closed Sunday',es:'Lun\u2013Sáb 9\u20136 \u00b7 Cerrado los domingos'},booking:true,reviewsOn:true,reviewsRead:'https://www.google.com/maps/search/?api=1&query=Smith+Painting+%26+Carpentry',reviewsWrite:'https://www.google.com/maps/search/?api=1&query=Smith+Painting+%26+Carpentry'};
 var S;
 try{S=JSON.parse(localStorage.getItem(KEY))||null;}catch(e){S=null;}
 if(!S||typeof S!=='object'||!('company' in S))S=JSON.parse(JSON.stringify(SAMPLE));
 /* Stage A state: projects replace the old photos array; old saved state is
    migrated the same way as in the builder, so nothing saved is lost. */
+/* EN/ES (record points 87–92): site-content fields are PAIRS {en, es}
+   the user filled; a legacy plain string becomes the English side. The
+   renderer shows the current language's side, falling back to the other
+   side when this one is empty (BQT.pick) — never a blank hole, and the
+   user's words are never translated. */
+function pair(v){
+  if(v==null)return {en:'',es:''};
+  if(typeof v==='string')return {en:v,es:''};
+  return {en:String(v.en==null?'':v.en),es:String(v.es==null?'':v.es)};
+}
 function norm(s){
   if(!Array.isArray(s.projects)){
     var ph=Array.isArray(s.photos)?s.photos.filter(Boolean):[];
     s.projects=ph.length?ph.map(function(u){return {title:'',desc:'',link:'',before:[],after:[u]};}):JSON.parse(JSON.stringify(SAMPLE_PROJECTS));
   }
-  s.projects=s.projects.slice(0,9).map(function(p){p=p||{};return {title:p.title||'',desc:p.desc||'',link:p.link||'',before:(Array.isArray(p.before)?p.before:[]).slice(0,2),after:(Array.isArray(p.after)?p.after:[]).slice(0,6)};});
+  s.projects=s.projects.slice(0,9).map(function(p){p=p||{};return {title:pair(p.title),desc:pair(p.desc),link:p.link||'',before:(Array.isArray(p.before)?p.before:[]).slice(0,2),after:(Array.isArray(p.after)?p.after:[]).slice(0,6)};});
+  s.company=pair(s.company);s.phrase=pair(s.phrase);s.services=pair(s.services);s.towns=pair(s.towns);s.about=pair(s.about);s.hours=pair(s.hours);
   if(['squares','bigsmall','story'].indexOf(s.playout)<0)s.playout='squares';
   if(['under','beside'].indexOf(s.bsPos)<0)s.bsPos='under';
   if([2,3,4].indexOf(s.bsSmall)<0)s.bsSmall=3;
@@ -200,9 +212,7 @@ function norm(s){
   s.reviewsOn=s.reviewsOn===undefined?false:!!s.reviewsOn;
   if(typeof s.reviewsRead!=='string')s.reviewsRead='';
   if(typeof s.reviewsWrite!=='string')s.reviewsWrite='';
-  /* Service area (points 90–92): one string, one town per line. Old
-     saved states default to empty — no clickable line unasked. */
-  if(typeof s.towns!=='string')s.towns='';
+  /* Service area (points 90–92): towns are a pair, migrated above. */
   return s;
 }
 S=norm(S);
@@ -210,19 +220,20 @@ function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'
 function headHTML(s){
   var tel=s.phone.replace(/[^0-9+]/g,'');
   return '<header><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-8.5 8.5a2.1 2.1 0 0 1-3-3L14 4z"/><path d="M13 5l6 6"/></svg></span>'
-  +'<div><h1>'+esc(s.company)+'</h1><p class="phrase">'+esc(s.phrase)+'</p></div>'
-  +'<div class="phonebox"><div class="num">'+esc(s.phone)+'</div><a class="callbtn" href="tel:'+esc(tel)+'">Call</a></div></header>';
+  +'<div><h1>'+esc(BQT.pick(s.company))+'</h1><p class="phrase">'+esc(BQT.pick(s.phrase))+'</p></div>'
+  +'<div class="phonebox"><div class="num">'+esc(s.phone)+'</div><a class="callbtn" href="tel:'+esc(tel)+'">'+esc(BQT.t('site.call'))+'</a></div></header>';
 }
 function projPhotos(p){
-  return (p.before||[]).map(function(u){return {u:u,k:'Before'};}).concat((p.after||[]).map(function(u){return {u:u,k:'After'};}));
+  return (p.before||[]).map(function(u){return {u:u,k:'B'};}).concat((p.after||[]).map(function(u){return {u:u,k:'A'};}));
 }
+function kindLabel(k){return k==='B'?BQT.t('site.before'):BQT.t('site.after');}
 function picHTML(p,big,nav){
   var ph=projPhotos(p),inner;
   if(ph.length){
-    inner=ph.map(function(x,j){return '<img src="'+esc(x.u)+'" alt="'+esc(p.title||'Project photo')+'" class="'+(j===0?'on':'')+'">';}).join('');
-    if(ph.length>1)inner+='<button type="button" class="parr prev" data-slide="-1" aria-label="Previous photo">&#8249;</button><button type="button" class="parr next" data-slide="1" aria-label="Next photo">&#8250;</button>';
-    inner+='<span class="ptag">'+esc(ph[0].k)+(ph.length>1?' 1/'+ph.length:'')+'</span>';
-  }else inner='<span class="nopic">No photo yet</span>';
+    inner=ph.map(function(x,j){return '<img src="'+esc(x.u)+'" alt="'+esc(BQT.pick(p.title)||BQT.t('site.photo_alt'))+'" class="'+(j===0?'on':'')+'">';}).join('');
+    if(ph.length>1)inner+='<button type="button" class="parr prev" data-slide="-1" aria-label="'+esc(BQT.t('site.prev'))+'">&#8249;</button><button type="button" class="parr next" data-slide="1" aria-label="'+esc(BQT.t('site.next'))+'">&#8250;</button>';
+    inner+='<span class="ptag">'+esc(kindLabel(ph[0].k))+(ph.length>1?' 1/'+ph.length:'')+'</span>';
+  }else inner='<span class="nopic">'+esc(BQT.t('site.nophoto'))+'</span>';
   return '<div class="ppic'+(big?' bigpic':'')+'" data-idx="0" data-kinds="'+esc(ph.map(function(x){return x.k;}).join(','))+'"'
   +(nav?' data-nav="'+esc(nav)+'"':'')+'>'+inner+'</div>';
 }
@@ -243,9 +254,9 @@ function trimDesc(t,max){
 }
 function cardHTML(p,i,big){
   var link=LINKBASE+'#project-'+i;
-  return '<div class="pcard"><a class="pband pband-t" href="'+link+'">'+esc(p.title)+'</a>'
+  return '<div class="pcard"><a class="pband pband-t" href="'+link+'">'+esc(BQT.pick(p.title))+'</a>'
   +picHTML(p,false,PICNAV?link:'')
-  +'<a class="pband pband-b" href="'+link+'"><span>'+esc(trimDesc(p.desc,big?DESC_BIG:DESC_CARD))+'</span></a></div>';
+  +'<a class="pband pband-b" href="'+link+'"><span>'+esc(trimDesc(BQT.pick(p.desc),big?DESC_BIG:DESC_CARD))+'</span></a></div>';
 }
 function projectsHTML(s,list,off,home){
   if(!list.length)return '';
@@ -262,10 +273,10 @@ function projectsHTML(s,list,off,home){
      trimmed to its budget so the text never stands taller than the
      picture (Stage A3); the whole text lives on the project's page. */
   var p0=list[0],link=LINKBASE+'#project-'+off;
-  var hero='<div class="storyhero"><div class="pcard sh-card"><a class="pband pband-t" href="'+link+'">'+esc(p0.title)+'</a>'
+  var hero='<div class="storyhero"><div class="pcard sh-card"><a class="pband pband-t" href="'+link+'">'+esc(BQT.pick(p0.title))+'</a>'
     +picHTML(p0,false,PICNAV?link:'')+'</div>'
-    +'<div class="pstory"><p>'+esc(trimDesc(p0.desc,DESC_STORY))+'</p>'
-    +(p0.link?'<a href="'+esc(p0.link)+'" target="_blank" rel="noopener">More about this project &#8250;</a>':'')+'</div></div>';
+    +'<div class="pstory"><p>'+esc(trimDesc(BQT.pick(p0.desc),DESC_STORY))+'</p>'
+    +(p0.link?'<a href="'+esc(p0.link)+'" target="_blank" rel="noopener">'+esc(BQT.t('site.more_about'))+' &#8250;</a>':'')+'</div></div>';
   var rest=list.slice(1,3),h='<div class="pl-story">'+hero;
   if(rest.length)h+='<div class="storyrow">'+rest.map(function(p,j){return cardHTML(p,off+1+j);}).join('')+'</div>';
   return h+'</div>';
@@ -275,8 +286,8 @@ function projectsSection(s){
   var ps=s.projects||[];
   if(!ps.length)return '';
   var n=homeCount(s);
-  var h='<section><h2>Projects</h2>'+projectsHTML(s,ps.slice(0,n),0,true);
-  if(ps.length>n)h+='<div class="morewrap"><a class="morebtn" href="'+LINKBASE+'#projects">More projects</a></div>';
+  var h='<section><h2>'+esc(BQT.t('site.projects'))+'</h2>'+projectsHTML(s,ps.slice(0,n),0,true);
+  if(ps.length>n)h+='<div class="morewrap"><a class="morebtn" href="'+LINKBASE+'#projects">'+esc(BQT.t('site.more_projects'))+'</a></div>';
   return h+'</section>';
 }
 /* Reviews stack (Stage B, point 64): phrase link to READ reviews on
@@ -286,60 +297,60 @@ function reviewsHTML(s){
   var read=(s.reviewsRead||'').trim();
   if(!s.reviewsOn||!read)return '';
   var write=(s.reviewsWrite||'').trim();
-  var h='<section class="reviews"><div class="revstack"><a class="revphrase" href="'+esc(read)+'" target="_blank" rel="noopener">See What Our Customers Say</a>';
-  if(write)h+='<a class="revbtn" href="'+esc(write)+'" target="_blank" rel="noopener">Give Us Your Feedback</a>';
+  var h='<section class="reviews"><div class="revstack"><a class="revphrase" href="'+esc(read)+'" target="_blank" rel="noopener">'+esc(BQT.t('site.reviews_say'))+'</a>';
+  if(write)h+='<a class="revbtn" href="'+esc(write)+'" target="_blank" rel="noopener">'+esc(BQT.t('site.feedback'))+'</a>';
   return h+'</div></section>';
 }
 /* Service area (record points 90–92): the towns live in one box, one
    per line. The home page carries only the clickable line; the full
    list sits on its own page (#areas), like More Projects. */
 function townList(s){
-  return String(s.towns||'').split('\n').map(function(x){return x.trim();}).filter(Boolean);
+  return BQT.pick(s.towns).split('\n').map(function(x){return x.trim();}).filter(Boolean);
 }
 function areasLineHTML(s){
   if(!townList(s).length)return '';
-  return '<section class="areawrap"><a class="arealine" href="'+LINKBASE+'#areas">See the towns we serve &#8250;</a></section>';
+  return '<section class="areawrap"><a class="arealine" href="'+LINKBASE+'#areas">'+esc(BQT.t('site.towns_line'))+'</a></section>';
 }
 function areasHTML(s){
   var h='<div class="site look-'+esc(s.look)+'">'+headHTML(s);
-  h+='<section><a class="viewback" href="#site">&larr; Back to the website</a><h2>Towns we serve</h2>'
+  h+='<section><a class="viewback" href="#site">'+esc(BQT.t('site.back_site'))+'</a><h2>'+esc(BQT.t('site.towns_h'))+'</h2>'
     +'<ul class="townlist">'+townList(s).map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'
-    +'<a class="viewback" href="#site">&larr; Back to the website</a></section>';
+    +'<a class="viewback" href="#site">'+esc(BQT.t('site.back_site'))+'</a></section>';
   return h+tailHTML(s);
 }
 function tailHTML(s,proj){
   var h='';
-  if(s.booking)h+='<div class="bookwrap"><a class="book" href="#">Book a Free Estimate</a></div>';
+  if(s.booking)h+='<div class="bookwrap"><a class="book" href="#">'+esc(BQT.t('site.book'))+'</a></div>';
   /* Stage A5: on a project page, the project's own social link (when
      filled) is one small quiet line at the very bottom, after Book —
      it stays with its project. Other views pass no project: no line. */
   if(proj&&(proj.link||'').trim())h+='<p class="projlink"><a href="'+esc(proj.link)+'" target="_blank" rel="noopener">'+esc(projLinkLabel(proj.link))+' &#8250;</a></p>';
-  return h+'<div class="adbar">This site runs on Best Website Tool</div></div>';
+  return h+'<div class="adbar">'+esc(BQT.t('site.adbar'))+'</div></div>';
 }
 /* Stage A5: the bottom line names its destination — the post about this
    project on the customer's own Facebook or Instagram. */
 function projLinkLabel(u){
-  if(/facebook\.com/i.test(u))return 'See this project on Facebook';
-  if(/instagram\.com/i.test(u))return 'See this project on Instagram';
-  return "See this project's post";
+  if(/facebook\.com/i.test(u))return BQT.t('site.link_fb');
+  if(/instagram\.com/i.test(u))return BQT.t('site.link_ig');
+  return BQT.t('site.link_post');
 }
 function siteHTML(s){
-  var chips=s.services.split('\n').map(function(x){return x.trim();}).filter(Boolean).map(function(x){return '<span>'+esc(x)+'</span>';}).join('');
+  var chips=BQT.pick(s.services).split('\n').map(function(x){return x.trim();}).filter(Boolean).map(function(x){return '<span>'+esc(x)+'</span>';}).join('');
   var h='<div class="site look-'+esc(s.look)+'">'+headHTML(s);
-  if(s.hero)h+='<img class="hero" src="'+esc(s.hero)+'" alt="Our work">';
-  if(chips)h+='<section><h2>Services</h2><div class="chips">'+chips+'</div></section>';
+  if(s.hero)h+='<img class="hero" src="'+esc(s.hero)+'" alt="'+esc(BQT.t('site.hero_alt'))+'">';
+  if(chips)h+='<section><h2>'+esc(BQT.t('site.services'))+'</h2><div class="chips">'+chips+'</div></section>';
   h+=areasLineHTML(s);
   h+=projectsSection(s);
   h+=reviewsHTML(s);
-  if(s.about)h+='<section class="about"><h2>About</h2><p>'+esc(s.about)+'</p></section>';
-  if(s.hours)h+='<section class="hours"><h2>Hours</h2><p><strong>'+esc(s.hours)+'</strong></p></section>';
+  if(BQT.pick(s.about))h+='<section class="about"><h2>'+esc(BQT.t('site.about'))+'</h2><p>'+esc(BQT.pick(s.about))+'</p></section>';
+  if(BQT.pick(s.hours))h+='<section class="hours"><h2>'+esc(BQT.t('site.hours'))+'</h2><p><strong>'+esc(BQT.pick(s.hours))+'</strong></p></section>';
   return h+tailHTML(s);
 }
 function moreHTML(s){
   var ps=s.projects||[];
   var n=homeCount(s);
   var h='<div class="site look-'+esc(s.look)+'">'+headHTML(s);
-  h+='<section><a class="viewback" href="#site">&larr; Back to the website</a><h2>More projects</h2>'
+  h+='<section><a class="viewback" href="#site">'+esc(BQT.t('site.back_site'))+'</a><h2>'+esc(BQT.t('site.more_projects'))+'</h2>'
     +projectsHTML(s,ps.slice(n),n,false)+'</section>';
   return h+tailHTML(s);
 }
@@ -347,15 +358,15 @@ function projectHTML(s,i){
   var p=(s.projects||[])[i];
   if(!p)return siteHTML(s);
   var h='<div class="site look-'+esc(s.look)+'">'+headHTML(s);
-  h+='<section><a class="viewback" href="'+(i<homeCount(s)?'#site':'#projects')+'">&larr; Back</a>'
-    +'<h2>'+esc(p.title||'Project')+'</h2>'
+  h+='<section><a class="viewback" href="'+(i<homeCount(s)?'#site':'#projects')+'">'+esc(BQT.t('site.back'))+'</a>'
+    +'<h2>'+esc(BQT.pick(p.title)||BQT.t('site.project_fallback'))+'</h2>'
     +picHTML(p,true,'')
-    +(p.desc?'<p class="projdesc">'+esc(p.desc)+'</p>':'')
+    +(BQT.pick(p.desc)?'<p class="projdesc">'+esc(BQT.pick(p.desc))+'</p>':'')
     /* Stage A5: no "More about this project" click here — the visitor
        already clicked this project; it is the display. The way onward
        is the yellow "Check for more projects" bar; Book and the
        project's own social line come from the tail, in that order. */
-    +'<div class="morebarwrap"><a class="morebar" href="'+LINKBASE+'#projects">Check for more projects</a></div>'
+    +'<div class="morebarwrap"><a class="morebar" href="'+LINKBASE+'#projects">'+esc(BQT.t('site.check_more'))+'</a></div>'
     +'</section>';
   return h+tailHTML(s,p);
 }
@@ -379,13 +390,16 @@ document.addEventListener('click',function(e){
     pic.dataset.idx=idx;
     imgs.forEach(function(im,j){im.classList.toggle('on',j===idx);});
     var kinds=(pic.dataset.kinds||'').split(','),tag=pic.querySelector('.ptag');
-    if(tag)tag.textContent=(kinds[idx]||'')+' '+(idx+1)+'/'+imgs.length;
+    if(tag)tag.textContent=kindLabel(kinds[idx])+' '+(idx+1)+'/'+imgs.length;
     e.preventDefault();e.stopPropagation();return;
   }
   var nav=e.target.closest('[data-nav]');
   if(nav)window.location.href=nav.dataset.nav;
 });
 route();
+/* EN/ES flip: re-render the whole site in the newly chosen language.
+   The saved boxes are re-read from state, so nothing filled is lost. */
+window.addEventListener('bqt-langchange',function(){route();});
 </script>
 </body>
 </html>

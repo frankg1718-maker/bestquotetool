@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Your Account — BestQuoteTool</title>
+<title data-i18n="acct.title">Your Account — BestQuoteTool</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Account page — every user sees what they are subscribed to, in one place
@@ -42,35 +42,36 @@ footer{margin:34px 0 0;font-family:var(--mono);font-size:13px;text-align:center;
 <body>
 <div class="wrap">
   <header>
-    <a class="backlink" href="index.html">&larr; BestQuoteTool home</a><br>
-    <span class="kicker">Your account</span>
-    <h1>What you're subscribed to</h1>
-    <p class="sub">Everything on your account, in one place &mdash; what you have, what it costs, and where it stands.</p>
+    <a class="backlink" href="index.html" data-i18n="nav.back_home">&larr; BestQuoteTool home</a><br>
+    <span class="kicker" data-i18n="acct.kicker">Your account</span>
+    <h1 data-i18n="acct.h1">What you're subscribed to</h1>
+    <p class="sub" data-i18n="acct.sub">Everything on your account, in one place &mdash; what you have, what it costs, and where it stands.</p>
   </header>
 
   <div class="subcard">
-    <h2>BestQuoteTool <span class="tag">Active</span></h2>
-    <p><span class="price">$19/month</span> &middot; Unlimited estimates and documents, downloads included. One subscription covers web, desktop, and the Android app.</p>
+    <h2>BestQuoteTool <span class="tag" data-i18n="acct.tag_active">Active</span></h2>
+    <p data-i18n-html="acct.c1_p"><span class="price">$19/month</span> &middot; Unlimited estimates and documents, downloads included. One subscription covers web, desktop, and the Android app.</p>
   </div>
 
   <div class="subcard">
-    <h2>Cloud Saving <span class="tag off">Not added</span></h2>
-    <p><span class="price">+$5/month</span> &middot; Saves your quotes in the cloud, on top of your own device.</p>
+    <h2><span data-i18n="acct.c2_h">Cloud Saving</span> <span class="tag off" data-i18n="acct.tag_notadded">Not added</span></h2>
+    <p data-i18n-html="acct.c2_p"><span class="price">+$5/month</span> &middot; Saves your quotes in the cloud, on top of your own device.</p>
   </div>
 
   <div class="subcard">
-    <h2>Best Website Tool <span class="tag">Active</span></h2>
-    <p><span class="price">$19/month</span> &middot; Door: <strong>We built it for you</strong> &middot; Hosting and set up: paid &middot; Your website name: <strong>yours</strong>, renewed every year with notice.</p>
+    <h2>Best Website Tool <span class="tag" data-i18n="acct.tag_active">Active</span></h2>
+    <p data-i18n-html="acct.c3_p"><span class="price">$19/month</span> &middot; Door: <strong>We built it for you</strong> &middot; Hosting and set up: paid &middot; Your website name: <strong>yours</strong>, renewed every year with notice.</p>
   </div>
 
   <div class="subcard">
-    <h2>Recommend <span class="tag">2 of 5</span></h2>
-    <p>Your code: <strong>MYCODE-5FREE</strong> &middot; 2 friends have subscribed with your code. At 5, your next month is free.</p>
+    <h2><span data-i18n="rec.kicker">Recommend</span> <span class="tag" data-i18n="acct.tag_2of5">2 of 5</span></h2>
+    <p data-i18n-html="acct.c4_p">Your code: <strong>MYCODE-5FREE</strong> &middot; 2 friends have subscribed with your code. At 5, your next month is free.</p>
   </div>
 
-  <p class="note">Sample view &mdash; your real account shows your own subscriptions.</p>
+  <p class="note" data-i18n="acct.note">Sample view &mdash; your real account shows your own subscriptions.</p>
 
-  <footer>BestQuoteTool &middot; Account<br><a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a></footer>
+  <footer data-i18n-html="foot.acct">BestQuoteTool &middot; Account<br><a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a></footer>
 </div>
+<script src="lang.js"></script>
 </body>
 </html>
