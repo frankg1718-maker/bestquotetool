@@ -30,12 +30,12 @@ en:{
 'common.stripe':'Secure checkout by Stripe.',
 'common.contact':'Have something to add? <a href="mailto:frankg1718@gmail.com">Contact us</a> — we like to hear from you. This app is made for the contractor. Make it really yours.',
 'nav.back_home':'← BestQuoteTool home',
-'foot.home':'BestQuoteTool · Estimates are editable templates for reference, not contracts or advice.<br><a href="account.html">Account</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a>',
-'foot.web':'Best Website Tool · Part of BestQuoteTool · Your name is yours — we protect it. The system is ours.<br><a href="account.html">Account</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a>',
-'foot.door':'Best Website Tool · Part of BestQuoteTool<br><a href="account.html">Account</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a>',
-'foot.builder':'Best Website Tool · Part of BestQuoteTool<br><a href="account.html">Account</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a>',
-'foot.rec':'BestQuoteTool · Recommend<br><a href="account.html">Account</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a>',
-'foot.acct':'BestQuoteTool · Account<br><a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a>',
+'foot.home':'BestQuoteTool · Estimates are editable templates for reference, not contracts or advice.<br><a href="account.html" class="foot-acct">Account Subscriptions</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a>',
+'foot.web':'Best Website Tool · Part of BestQuoteTool · Your name is yours — we protect it. The system is ours.<br><a href="account.html" class="foot-acct">Account Subscriptions</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a>',
+'foot.door':'Best Website Tool · Part of BestQuoteTool<br><a href="account.html" class="foot-acct">Account Subscriptions</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a>',
+'foot.builder':'Best Website Tool · Part of BestQuoteTool<br><a href="account.html" class="foot-acct">Account Subscriptions</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a>',
+'foot.rec':'BestQuoteTool · Recommend<br><a href="account.html" class="foot-acct">Account Subscriptions</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a>',
+'foot.acct':'BestQuoteTool · Account Subscriptions<br><a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a>',
 /* ---- index.html (quote tool main page) ---- */
 'home.title':'BestQuoteTool — Painting & Carpentry Estimators for Contractors',
 'home.kicker':'For painting & carpentry contractors',
@@ -88,11 +88,11 @@ es:{
 'common.stripe':'Pago seguro con Stripe.',
 'common.contact':'¿Tiene algo que agregar? <a href="mailto:frankg1718@gmail.com">Contáctenos</a> — nos gusta saber de usted. Esta app está hecha para el contratista. Hágala realmente suya.',
 'nav.back_home':'← Inicio de BestQuoteTool',
-'foot.home':'BestQuoteTool · Los estimados son plantillas editables de referencia, no contratos ni asesoría.<br><a href="account.html">Cuenta</a> · <a href="terms.html">Términos del Servicio</a> · <a href="privacy.html">Política de Privacidad</a>',
-'foot.web':'Best Website Tool · Parte de BestQuoteTool · Su nombre es suyo — nosotros lo protegemos. El sistema es nuestro.<br><a href="account.html">Cuenta</a> · <a href="terms.html">Términos del Servicio</a> · <a href="privacy.html">Política de Privacidad</a>',
-'foot.door':'Best Website Tool · Parte de BestQuoteTool<br><a href="account.html">Cuenta</a> · <a href="terms.html">Términos del Servicio</a> · <a href="privacy.html">Política de Privacidad</a>',
-'foot.builder':'Best Website Tool · Parte de BestQuoteTool<br><a href="account.html">Cuenta</a> · <a href="terms.html">Términos del Servicio</a> · <a href="privacy.html">Política de Privacidad</a>',
-'foot.rec':'BestQuoteTool · Recomendar<br><a href="account.html">Cuenta</a> · <a href="terms.html">Términos del Servicio</a> · <a href="privacy.html">Política de Privacidad</a>',
+'foot.home':'BestQuoteTool · Los estimados son plantillas editables de referencia, no contratos ni asesoría.<br><a href="account.html" class="foot-acct">Suscripciones de la cuenta</a> · <a href="terms.html">Términos del Servicio</a> · <a href="privacy.html">Política de Privacidad</a>',
+'foot.web':'Best Website Tool · Parte de BestQuoteTool · Su nombre es suyo — nosotros lo protegemos. El sistema es nuestro.<br><a href="account.html" class="foot-acct">Suscripciones de la cuenta</a> · <a href="terms.html">Términos del Servicio</a> · <a href="privacy.html">Política de Privacidad</a>',
+'foot.door':'Best Website Tool · Parte de BestQuoteTool<br><a href="account.html" class="foot-acct">Suscripciones de la cuenta</a> · <a href="terms.html">Términos del Servicio</a> · <a href="privacy.html">Política de Privacidad</a>',
+'foot.builder':'Best Website Tool · Parte de BestQuoteTool<br><a href="account.html" class="foot-acct">Suscripciones de la cuenta</a> · <a href="terms.html">Términos del Servicio</a> · <a href="privacy.html">Política de Privacidad</a>',
+'foot.rec':'BestQuoteTool · Recomendar<br><a href="account.html" class="foot-acct">Suscripciones de la cuenta</a> · <a href="terms.html">Términos del Servicio</a> · <a href="privacy.html">Política de Privacidad</a>',
 'foot.acct':'BestQuoteTool · Cuenta<br><a href="terms.html">Términos del Servicio</a> · <a href="privacy.html">Política de Privacidad</a>',
 /* ---- index.html (página principal de la herramienta) ---- */
 'home.title':'BestQuoteTool — Estimadores de Pintura y Carpintería para Contratistas',
@@ -756,6 +756,7 @@ function setLang(l){
 function injectPill(){
   if(document.getElementById('bqtLangPill')||!document.body)return;
   var st=document.createElement('style');
+var st2=document.createElement('style');st2.textContent='.foot-acct{background:#ffd21f;color:#111!important;font-weight:700;padding:1px 7px;border-radius:5px;text-decoration:none}';document.head.appendChild(st2);
   st.textContent='#bqtLangPill{position:fixed;right:12px;bottom:12px;z-index:999;display:flex;background:#f2c230;border:2px solid #1d1a14;box-shadow:3px 3px 0 rgba(29,26,20,.4);border-radius:999px;overflow:hidden;font-family:"IBM Plex Mono",ui-monospace,monospace}'
   +'#bqtLangPill button{appearance:none;border:none;background:transparent;color:#1d1a14;font:inherit;font-size:13px;font-weight:700;letter-spacing:.06em;padding:7px 13px;cursor:pointer}'
   +'#bqtLangPill button.on{background:#1d1a14;color:#f6f1e6}'
