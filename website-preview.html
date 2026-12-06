@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Preview — Best Website Tool</title>
+<title data-i18n="spv.title">Preview — Best Website Tool</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Preview page (record points 36 + 40): our chrome on top — a back button —
@@ -52,8 +52,8 @@ body{font-family:var(--body);background:#e9e2d0;color:var(--ink)}
 </head>
 <body>
   <div class="chrome">
-    <a class="back" href="website.html">&larr; Back</a>
-    <span>Preview &mdash; this is what your customers see</span>
+    <a class="back" href="website.html" data-i18n="spv.back">&larr; Back</a>
+    <span data-i18n="spv.chrome">Preview &mdash; this is what your customers see</span>
   </div>
 
   <div class="site">
@@ -61,50 +61,51 @@ body{font-family:var(--body);background:#e9e2d0;color:var(--ink)}
       <div class="logo">
         <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-8.5 8.5a2.1 2.1 0 0 1-3-3L14 4z"/><path d="M13 5l6 6"/></svg></span>
         <div>
-          <h1>Smith Painting &amp; Carpentry</h1>
-          <p class="phrase">Quality painting &amp; carpentry for your home</p>
+          <h1 data-i18n="sample.company">Smith Painting &amp; Carpentry</h1>
+          <p class="phrase" data-i18n="sample.phrase">Quality painting &amp; carpentry for your home</p>
         </div>
       </div>
       <div class="phonebox">
         <div class="num">(555) 123-4567</div>
-        <a class="callbtn" href="tel:+15551234567">Call</a>
+        <a class="callbtn" href="tel:+15551234567" data-i18n="site.call">Call</a>
       </div>
     </header>
 
-    <img class="hero" src="preview-hero.jpg" alt="A freshly painted living room with built-in carpentry">
+    <img class="hero" src="preview-hero.jpg" data-i18n-attr="alt:sample.hero_alt" alt="A freshly painted living room with built-in carpentry">
 
     <section>
-      <h2>Services</h2>
-      <div class="chips"><span>Painting</span><span>Carpentry</span><span>Plaster</span><span>Flooring</span></div>
+      <h2 data-i18n="site.services">Services</h2>
+      <div class="chips"><span data-i18n="sample.svc1">Painting</span><span data-i18n="sample.svc2">Carpentry</span><span data-i18n="sample.svc3">Plaster</span><span data-i18n="sample.svc4">Flooring</span></div>
     </section>
 
     <section>
-      <h2>Finished work</h2>
+      <h2 data-i18n="sample.work_h">Finished work</h2>
       <div class="gallery">
-        <img src="preview-g1.jpg" alt="Painted bedroom with built-in wardrobes">
-        <img src="preview-g2.jpg" alt="Room under preparation for painting">
-        <img src="preview-g3.jpg" alt="Wall being plastered and skim coated">
-        <img src="preview-g4.jpg" alt="Finished room with new wood flooring">
+        <img src="preview-g1.jpg" data-i18n-attr="alt:sample.g1_alt" alt="Painted bedroom with built-in wardrobes">
+        <img src="preview-g2.jpg" data-i18n-attr="alt:sample.g2_alt" alt="Room under preparation for painting">
+        <img src="preview-g3.jpg" data-i18n-attr="alt:sample.g3_alt" alt="Wall being plastered and skim coated">
+        <img src="preview-g4.jpg" data-i18n-attr="alt:sample.g4_alt" alt="Finished room with new wood flooring">
       </div>
     </section>
 
     <section class="about">
-      <h2>About</h2>
-      <p>Family-owned contractor with 15+ years experience. We specialize in painting, carpentry, and home repairs. Licensed &amp; insured. Serving local homes with care and quality.</p>
+      <h2 data-i18n="site.about">About</h2>
+      <p data-i18n="sample.about">Family-owned contractor with 15+ years experience. We specialize in painting, carpentry, and home repairs. Licensed &amp; insured. Serving local homes with care and quality.</p>
     </section>
 
     <section class="hours">
-      <h2>Hours</h2>
-      <p><strong>Mon&ndash;Sat 9&ndash;6</strong> &middot; Closed Sunday</p>
+      <h2 data-i18n="site.hours">Hours</h2>
+      <p data-i18n-html="sample.hours"><strong>Mon&ndash;Sat 9&ndash;6</strong> &middot; Closed Sunday</p>
     </section>
 
     <div class="bookwrap">
-      <a class="book" href="#">Book a Free Estimate</a>
+      <a class="book" href="#" data-i18n="site.book">Book a Free Estimate</a>
     </div>
 
-    <div class="adbar">Summer special: 10% off interior painting &mdash; limited time!</div>
+    <div class="adbar" data-i18n="sample.adbar">Summer special: 10% off interior painting &mdash; limited time!</div>
   </div>
 
-  <p class="sample-note">Sample website &mdash; yours carries your name, your photos, your words.</p>
+  <p class="sample-note" data-i18n="spv.note">Sample website &mdash; yours carries your name, your photos, your words.</p>
+<script src="lang.js"></script>
 </body>
 </html>
